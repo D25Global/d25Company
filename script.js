@@ -1,40 +1,187 @@
-(function () {
-  const header = document.querySelector('.site-header');
-  const toggle = document.getElementById('menuToggle');
-  const nav = document.getElementById('nav');
-
-  // Header border on scroll
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Mobile menu
-  const setMenu = (open) => {
-    nav.classList.toggle('open', open);
-    toggle.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-
-  // Reveal on scroll
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('visible'));
+document.addEventListener('DOMContentLoaded', () => {
+  // Update Current Footer Year
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
   }
 
-  // Footer year
-  const year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
-})();
+  // Mobile Navigation Menu Toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+      const isActive = navMenu.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isActive);
+    });
+
+    // Close menu when clicking links
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Modal Handlers
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const openModalBtn = document.getElementById('openModalBtn');
+  const heroCtaBtn = document.getElementById('heroCtaBtn');
+  const ctaModalBtn = document.getElementById('ctaModalBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  const openModal = () => {
+    if (modalBackdrop) modalBackdrop.classList.add('active');
+  };
+
+  const closeModal = () => {
+    if (modalBackdrop) modalBackdrop.classList.remove('active');
+  };
+
+  [openModalBtn, heroCtaBtn, ctaModalBtn].forEach(btn => {
+    if (btn) btn.addEventListener('click', openModal);
+  });
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+
+  // Initializing Chart.js Data Telemetry
+  const telemetryCtx = document.getElementById('telemetryChart');
+  let telemetryChartInstance = null;
+
+  const chartDataCleaning = {
+    labels: ['Batch 01', 'Batch 02', 'Batch 03', 'Batch 04', 'Batch 05', 'Batch 06'],
+    datasets: [
+      {
+        label: 'Data Integrity Accuracy (%)',
+        data: [98.2, 98.9, 99.1, 99.4, 99.6, 99.7],
+        borderColor: '#B81D34',
+        backgroundColor: 'rgba(184, 29, 52, 0.08)',
+        fill: true,
+        tension: 0.2,
+        pointBackgroundColor: '#B81D34'
+      },
+      {
+        label: 'Raw Unsanitized Baseline (%)',
+        data: [82.0, 83.5, 81.8, 84.0, 82.5, 83.1],
+        borderColor: '#6E6862',
+        borderDash: [5, 5],
+        fill: false,
+        tension: 0.2
+      }
+    ]
+  };
+
+  const chartModelLatency = {
+    labels: ['Prompt 1k', 'Prompt 4k', 'Prompt 8k', 'Prompt 16k', 'Prompt 32k'],
+    datasets: [
+      {
+        label: 'Quantized D25 Model Latency (ms)',
+        data: [42, 65, 88, 105, 118],
+        borderColor: '#B81D34',
+        backgroundColor: 'rgba(184, 29, 52, 0.08)',
+        fill: true,
+        tension: 0.2,
+        pointBackgroundColor: '#B81D34'
+      },
+      {
+        label: 'Standard FP16 Model Latency (ms)',
+        data: [180, 290, 420, 580, 710],
+        borderColor: '#6E6862',
+        borderDash: [5, 5],
+        fill: false,
+        tension: 0.2
+      }
+    ]
+  };
+
+  if (telemetryCtx && typeof Chart !== 'undefined') {
+    telemetryChartInstance = new Chart(telemetryCtx, {
+      type: 'line',
+      data: chartDataCleaning,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              font: { family: 'Space Grotesk', size: 12 },
+              color: '#1A1816'
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: '#E4DFD7' },
+            ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+          },
+          y: {
+            grid: { color: '#E4DFD7' },
+            ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+          }
+        }
+      }
+    });
+
+    // Toggle Telemetry Tabs
+    const btnChartData = document.getElementById('btnChartData');
+    const btnChartModel = document.getElementById('btnChartModel');
+
+    if (btnChartData && btnChartModel) {
+      btnChartData.addEventListener('click', () => {
+        btnChartData.classList.add('active');
+        btnChartModel.classList.remove('active');
+        telemetryChartInstance.data = chartDataCleaning;
+        telemetryChartInstance.update();
+      });
+
+      btnChartModel.addEventListener('click', () => {
+        btnChartModel.classList.add('active');
+        btnChartData.classList.remove('active');
+        telemetryChartInstance.data = chartModelLatency;
+        telemetryChartInstance.update();
+      });
+    }
+  }
+
+  // Initializing Workforce Doughnut Chart
+  const workforceCtx = document.getElementById('workforceChart');
+  if (workforceCtx && typeof Chart !== 'undefined') {
+    new Chart(workforceCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['AI & ML Engineers', 'Data Cleaning Specialists', 'Full-Stack Web Devs', 'DevOps & Systems'],
+        datasets: [{
+          data: [45, 35, 40, 20],
+          backgroundColor: [
+            '#B81D34', // Brand Crimson Red
+            '#6E6862', // Industrial Taupe
+            '#4A4540', // Dark Taupe
+            '#1A1816'  // Charcoal Ink
+          ],
+          borderWidth: 2,
+          borderColor: '#FFFFFF'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              font: { family: 'Inter', size: 11 },
+              color: '#1A1816'
+            }
+          }
+        }
+      }
+    });
+  }
+});

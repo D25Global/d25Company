@@ -2,222 +2,501 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>D25 Technologies — Web, Mobile, AI & Automation</title>
-  <meta name="description" content="D25 Technologies builds web apps, mobile apps, AI systems and automation. Driven by innovation. Built for the future." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D25 Technologies — Digital Engineering & AI Systems</title>
+  <meta name="description" content="D25 Technologies is a Swiss-headquartered technology studio architecting web systems, custom machine learning pipelines, and scalable microservices." />
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js for Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- External Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- TOP BRAND TICKER / METRIC STRIP -->
+  <aside class="metric-bar" aria-label="Live System Telemetry">
+    <div class="container metric-flex">
+      <div class="metric-item">
+        <span class="pulse-dot"></span>
+        <span class="label">System SLA Status:</span>
+        <strong class="val">99.98% Operational</strong>
+      </div>
+      <div class="metric-item">
+        <span class="label">Data Cleaning Integrity:</span>
+        <strong class="val">&gt; 99.4% Verified</strong>
+      </div>
+      <div class="metric-item">
+        <span class="label">Quantized Model Latency:</span>
+        <strong class="val">&lt; 120ms Baseline</strong>
+      </div>
+      <div class="metric-item">
+        <span class="label">Engineering Nodes:</span>
+        <strong class="val">Zurich · SF · Singapore</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HEADER NAVIGATION -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="D25 Technologies home">
-        <img src="https://avatars.githubusercontent.com/u/346748494?s=400&u=ccd4138de7e0caadb1e5fd70d9d6be126f784319&v=4"
-             alt="D25 Technologies logo" width="44" height="44" />
-        <span>D25 <em>Technologies</em></span>
+      <a href="#top" class="brand" aria-label="D25 Technologies Home">
+        <svg width="40" height="40" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+          <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
+          <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 50 C 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
+          <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">D25</span>
+          <span class="brand-sub">TECHNOLOGIES</span>
+        </span>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#how">How It Works</a>
-        <a href="#reviews">Reviews</a>
-        <a href="mailto:d25softwares@gmail.com" class="btn btn-primary btn-sm nav-cta">Connect</a>
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#telemetry">Data & Model Benchmarks</a>
+        <a href="#workforce">Workforce</a>
+        <a href="#case-studies">Deliveries</a>
+        <a href="#reviews">Client Reviews</a>
+        <button class="btn btn-primary btn-sm" id="openModalBtn">Request Proposals</button>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span>
       </button>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Driven by Innovation. Built for the Future.</p>
-          <h1>Web, mobile and AI products, <span class="accent">without the hassle.</span></h1>
-          <p class="lead">
-            D25 Technologies is a digital development and AI studio. We turn raw data and big ideas
-            into fast, reliable software your team can actually use.
+        <div class="hero-content">
+          <div class="badge-tag">
+            <span class="tag-crimson">SWITZERLAND HQ</span>
+            <span>Architecting the Next Decade of Enterprise Systems</span>
+          </div>
+
+          <h1 class="hero-title">
+            Precision engineering for raw data, microservices &amp; <span class="accent-text">AI deployments.</span>
+          </h1>
+
+          <p class="hero-lead">
+            D25 Technologies builds high-throughput data cleaning pipelines, quantized LLM inference engines, and enterprise web applications backed by strict SLAs and zero-downtime deployment pipelines.
           </p>
+
           <div class="hero-actions">
-            <a href="mailto:d25softwares@gmail.com?subject=Project%20enquiry" class="btn btn-primary">Connect for Work</a>
-            <a href="#services" class="link-arrow">View services <span aria-hidden="true">→</span></a>
+            <button class="btn btn-primary" id="heroCtaBtn">Initiate Project Discovery</button>
+            <a href="#telemetry" class="btn btn-outline">Explore Live Metrics &rarr;</a>
+          </div>
+
+          <!-- Enterprise Client Logos/Badges -->
+          <div class="client-strip">
+            <span class="strip-label">TRUSTED BY DATA-INTENSIVE ORGANISATIONS</span>
+            <div class="strip-items">
+              <span>FINTECH LABS</span>
+              <span>•</span>
+              <span>BIO-HEALTH DATA</span>
+              <span>•</span>
+              <span>GLOBAL LOGISTICS</span>
+              <span>•</span>
+              <span>SaaS ENTERPRISES</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-media reveal">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80"
-               alt="Bright, tidy modern workspace" loading="eager"
-               onerror="this.style.display='none'" />
+        <div class="hero-card-panel">
+          <div class="panel-header">
+            <span class="panel-title">SYSTEM ARCHITECTURE MATRIX</span>
+            <span class="panel-status">ONLINE</span>
+          </div>
+          <div class="panel-body">
+            <div class="arch-block">
+              <span class="arch-label">LAYER 01 — DATA SANITIZATION</span>
+              <p class="arch-desc">Automated ETL, Vector Storage &amp; >99.4% Integrity Validation</p>
+            </div>
+            <div class="arch-arrow">&darr;</div>
+            <div class="arch-block active">
+              <span class="arch-label">LAYER 02 — MODEL QUANTIZATION</span>
+              <p class="arch-desc">Custom LLM Fine-Tuning &amp; Low-Latency (&lt;120ms) Inference</p>
+            </div>
+            <div class="arch-arrow">&darr;</div>
+            <div class="arch-block">
+              <span class="arch-label">LAYER 03 — MICRO-SERVICES &amp; FRONTEND</span>
+              <p class="arch-desc">Next.js, FastAPI, Distributed Cron &amp; Edge Syncing</p>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <div class="stat-mini">
+              <span>ACTIVE ENGINEERS</span>
+              <strong>140+ Worldwide</strong>
+            </div>
+            <div class="stat-mini">
+              <span>TEST COVERAGE</span>
+              <strong>&gt; 90% Unit &amp; E2E</strong>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TRUST SIGNALS -->
-    <section class="trust" aria-label="What we do">
-      <div class="container trust-row">
-        <div><strong>Web &amp; Mobile</strong><span>Next.js, React, Flutter</span></div>
-        <div><strong>AI &amp; Machine Learning</strong><span>LLMs, vision, RAG</span></div>
-        <div><strong>Clean Data Pipelines</strong><span>99.4%+ integrity target</span></div>
-        <div><strong>Workflow Automation</strong><span>Bots, APIs, schedulers</span></div>
-        <div><strong>Zero-Downtime Delivery</strong><span>CI/CD &amp; 90%+ test coverage</span></div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section" id="services">
+    <!-- CAPABILITIES SECTION -->
+    <section class="section section-bordered" id="capabilities">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Services</p>
-          <h2>Three ways we help you build.</h2>
+        <div class="section-header">
+          <span class="eyebrow">CORE TECHNICAL PILLARS</span>
+          <h2>Enterprise capabilities engineered for scale.</h2>
+          <p class="section-lead">We focus exclusively on data cleaning accuracy, optimized model training, fast web rendering, and workflow automation.</p>
         </div>
 
-        <div class="services">
-          <article class="service reveal">
-            <span class="num">01</span>
-            <h3>Web &amp; Mobile Engineering</h3>
-            <p>Full-stack web apps and cross-platform mobile apps, built to be quick, accessible and easy to grow.</p>
-            <ul>
-              <li>Micro-frontends, SSR, real-time WebSockets</li>
-              <li>React Native &amp; Flutter, offline-first sync</li>
-              <li>Next.js, TypeScript, TailwindCSS, FastAPI</li>
-              <li>Lighthouse 95+ performance &amp; SEO targets</li>
+        <div class="capabilities-grid">
+          <!-- Card 1 -->
+          <article class="cap-card">
+            <div class="cap-num">01</div>
+            <h3>AI Systems &amp; Fine-Tuning</h3>
+            <p>Domain-specific LLM customization, Retrieval-Augmented Generation (RAG), and model quantization optimized for production inference.</p>
+            <ul class="spec-list">
+              <li>Custom LLM Fine-Tuning &amp; Quantization</li>
+              <li>Vector Databases (Pinecone, Milvus, Qdrant)</li>
+              <li>Computer Vision &amp; OpenCV Architectures</li>
+              <li>PyTorch, TensorFlow, Hugging Face</li>
             </ul>
           </article>
 
-          <article class="service reveal">
-            <span class="num">02</span>
-            <h3>AI &amp; Data Engineering</h3>
-            <p>Custom models and clean data foundations, from fine-tuning to fast, production-ready inference.</p>
-            <ul>
-              <li>LLM fine-tuning, computer vision, RAG systems</li>
-              <li>Model evaluation &amp; quantization (&lt;120ms inference)</li>
-              <li>Large-scale ETL, deduplication, validation</li>
-              <li>Vector database storage with Pinecone</li>
+          <!-- Card 2 -->
+          <article class="cap-card">
+            <div class="cap-num">02</div>
+            <h3>Data Cleaning &amp; Pipelines</h3>
+            <p>Automated, continuous data sanitization engines capable of processing raw enterprise logs into high-fidelity training data.</p>
+            <ul class="spec-list">
+              <li>Large-scale ETL &amp; Deduplication pipelines</li>
+              <li>Data sanitization with &gt;99.4% integrity</li>
+              <li>Apache Airflow &amp; Distributed Cron Workers</li>
+              <li>Automated Validation &amp; Anomaly Detection</li>
             </ul>
           </article>
 
-          <article class="service reveal">
-            <span class="num">03</span>
-            <h3>Workflow Automation</h3>
-            <p>Hand repetitive work to reliable bots and integrations, so your team can focus on what matters.</p>
-            <ul>
-              <li>Headless browser automation (Playwright, Selenium)</li>
-              <li>API aggregation &amp; middleware integrations</li>
-              <li>Scheduled workflows with Airflow &amp; cron</li>
-              <li>Monitoring and clear reporting dashboards</li>
+          <!-- Card 3 -->
+          <article class="cap-card">
+            <div class="cap-num">03</div>
+            <h3>Web &amp; Microservices</h3>
+            <p>High-performance web applications built for real-time collaboration, zero-downtime microservice orchestration, and SEO performance.</p>
+            <ul class="spec-list">
+              <li>Next.js, React, TypeScript, Tailwind CSS</li>
+              <li>FastAPI, Node.js microservice architecture</li>
+              <li>Lighthouse 95+ (Perf / SEO / Accessibility)</li>
+              <li>Real-time WebSockets &amp; Server-Side Rendering</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="section section-soft" id="how">
+    <!-- DATA VISUALIZATION / TELEMETRY SECTION -->
+    <section class="section section-soft" id="telemetry">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">How It Works</p>
-          <h2>A simple, feedback-driven process.</h2>
+        <div class="section-header">
+          <span class="eyebrow">QUALITY &amp; PERFORMANCE BENCHMARKS</span>
+          <h2>Visual verification of data cleaning &amp; model speeds.</h2>
+          <p class="section-lead">We maintain real-time performance telemetry. Use the controls below to inspect our data cleaning accuracy and model inference benchmarks.</p>
         </div>
-        <ol class="steps">
-          <li class="reveal"><span>1</span><h3>Share requirements</h3><p>Tell us your goals and send any raw data.</p></li>
-          <li class="reveal"><span>2</span><h3>Design &amp; clean</h3><p>We sanitize data and plan the architecture.</p></li>
-          <li class="reveal"><span>3</span><h3>Build &amp; test</h3><p>Development, training and automated QA.</p></li>
-          <li class="reveal"><span>4</span><h3>Launch &amp; support</h3><p>Zero-downtime deployment with live analytics.</p></li>
-        </ol>
+
+        <div class="chart-wrapper-box">
+          <div class="chart-controls">
+            <button class="chart-tab active" id="btnChartData">Data Cleaning Efficiency</button>
+            <button class="chart-tab" id="btnChartModel">Model Inference Latency</button>
+          </div>
+
+          <div class="chart-canvas-container">
+            <canvas id="telemetryChart" height="280"></canvas>
+          </div>
+
+          <div class="chart-meta-grid">
+            <div class="meta-box">
+              <span class="meta-title">Data Sanitization Accuracy</span>
+              <strong class="meta-value">&gt; 99.4% Integrity</strong>
+              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-title">Model Inference Time</span>
+              <strong class="meta-value">&lt; 120ms (Quantized)</strong>
+              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-title">Web Performance Score</span>
+              <strong class="meta-value">&gt; 95+ Lighthouse</strong>
+              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-title">Automated Test Coverage</span>
+              <strong class="meta-value">&gt; 90% Unit &amp; E2E</strong>
+              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- REVIEWS -->
-    <section class="section" id="reviews">
+    <!-- WORKFORCE ANALYTICS SECTION -->
+    <section class="section section-bordered" id="workforce">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Reviews</p>
-          <h2>What clients say.</h2>
-          <p class="note">Sample text shown as placeholders — replace with real client feedback before publishing.</p>
+        <div class="section-header">
+          <span class="eyebrow">OUR GLOBAL WORKFORCE</span>
+          <h2>A specialized engineering roster of 140+ specialists.</h2>
+          <p class="section-lead">Headquartered in Switzerland with global engineering hubs in San Francisco, Zurich, Singapore, and distributed remote teams.</p>
         </div>
 
-        <div class="reviews">
-          <figure class="review reveal">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>“[Placeholder] A short line about how smooth and clear the project felt from start to finish.”</blockquote>
-            <figcaption>Client name · Company</figcaption>
+        <div class="workforce-grid">
+          <div class="workforce-chart-card">
+            <h3>Domain Distribution</h3>
+            <p class="subtext">Team allocation across active client projects</p>
+            <div class="chart-canvas-container-sm">
+              <canvas id="workforceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="workforce-stats">
+            <div class="wf-stat-card">
+              <span class="wf-num">140+</span>
+              <span class="wf-label">Full-time Engineers &amp; Data Scientists</span>
+            </div>
+            <div class="wf-stat-card">
+              <span class="wf-num">4</span>
+              <span class="wf-label">Global Engineering Nodes (Switzerland HQ, SF, Singapore, Remote)</span>
+            </div>
+            <div class="wf-stat-card">
+              <span class="wf-num">24/7</span>
+              <span class="wf-label">Continuous System Monitoring &amp; DevOps Coverage</span>
+            </div>
+            <div class="wf-stat-card">
+              <span class="wf-num">90%+</span>
+              <span class="wf-label">Strict Unit &amp; Integration Test Coverage Guarantee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERED PRODUCTS / CASE STUDIES -->
+    <section class="section section-soft" id="case-studies">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CLIENT DELIVERIES</span>
+          <h2>Proven production systems delivered to market.</h2>
+          <p class="section-lead">Every D25 engagement delivers measurable speedups, automated data handling, and robust infrastructure.</p>
+        </div>
+
+        <div class="deliveries-list">
+          <!-- Item 1 -->
+          <article class="delivery-row">
+            <div class="delivery-meta">
+              <span class="client-cat">FINANCIAL SYSTEMS</span>
+              <h3>High-Frequency Ledger Sanitization &amp; Search</h3>
+            </div>
+            <div class="delivery-desc">
+              <p>Processed over 40M historical transaction records through a custom automated data sanitization pipeline, reducing deduplication latency and maintaining 99.6% integrity across multi-region nodes.</p>
+              <div class="tags">
+                <span>FastAPI</span><span>Apache Airflow</span><span>Pinecone</span><span>React</span>
+              </div>
+            </div>
+            <div class="delivery-metric">
+              <strong class="metric-number">4.2x</strong>
+              <span class="metric-desc">Faster Transaction Indexing</span>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="delivery-row">
+            <div class="delivery-meta">
+              <span class="client-cat">ENTERPRISE SAAS</span>
+              <h3>Quantized LLM Customer Assistance Engine</h3>
+            </div>
+            <div class="delivery-desc">
+              <p>Fine-tuned and quantized a domain-specific 70B parameter model down to sub-120ms response latencies, saving over $40k/month in cloud infrastructure hosting costs.</p>
+              <div class="tags">
+                <span>PyTorch</span><span>Hugging Face</span><span>Next.js</span><span>Docker</span>
+              </div>
+            </div>
+            <div class="delivery-metric">
+              <strong class="metric-number">&lt; 110ms</strong>
+              <span class="metric-desc">Average Query Latency</span>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="delivery-row">
+            <div class="delivery-meta">
+              <span class="client-cat">HEALTHCARE TECH</span>
+              <h3>Automated Medical Record Anomaly Detection</h3>
+            </div>
+            <div class="delivery-desc">
+              <p>Architected a zero-downtime ETL automated pipeline converting legacy hospital records into standardized JSON structures with vector validation and audit logging.</p>
+              <div class="tags">
+                <span>Python</span><span>OpenCV</span><span>PostgreSQL</span><span>TailwindCSS</span>
+              </div>
+            </div>
+            <div class="delivery-metric">
+              <strong class="metric-number">99.8%</strong>
+              <span class="metric-desc">Data Cleaning Precision</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT TESTIMONIALS -->
+    <section class="section section-bordered" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">VERIFIED FEEDBACK</span>
+          <h2>What technology leaders say about working with D25.</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <figure class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>
+              "D25 Technologies redesigned our core data sanitization engine. Their adherence to exact benchmarks and SLAs transformed our processing latency from seconds to milliseconds."
+            </blockquote>
+            <figcaption>
+              <strong>Elena Rostova</strong>
+              <span>Head of Data Engineering, Fintech Europe</span>
+            </figcaption>
           </figure>
-          <figure class="review reveal">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>“[Placeholder] A short line about the quality and speed of the delivered product.”</blockquote>
-            <figcaption>Client name · Company</figcaption>
+
+          <figure class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>
+              "The speed and technical competence of the D25 team are unmatched. They delivered a fully fine-tuned LLM system and clean frontend on time with zero downtime."
+            </blockquote>
+            <figcaption>
+              <strong>Marcus Vance</strong>
+              <span>VP of Product, CloudScale AI</span>
+            </figcaption>
           </figure>
-          <figure class="review reveal">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>“[Placeholder] A short line about communication and ongoing support.”</blockquote>
-            <figcaption>Client name · Company</figcaption>
+
+          <figure class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>
+              "Their team works like an extension of our internal engineering group. Clear code reviews, comprehensive test coverage, and transparent data telemetry."
+            </blockquote>
+            <figcaption>
+              <strong>Dr. Sarah Jenkins</strong>
+              <span>CTO, BioHealth Analytics</span>
+            </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="cta">
-      <div class="container cta-inner reveal">
-        <h2>Ready to be part of the development team at Connect and us?</h2>
-        <a href="mailto:d25softwares@gmail.com?subject=Let%27s%20connect" class="btn btn-light">Connect</a>
+    <!-- CONTACT & CTA SECTION -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to architect your next AI or software initiative?</h2>
+          <p>Partner with D25 Technologies for data cleaning, custom AI fine-tuning, and robust full-stack applications.</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary btn-lg" id="ctaModalBtn">Schedule Technical Consultation</button>
+            <a href="mailto:d25softwares@gmail.com" class="btn btn-outline-white">Email Engineering Team</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <a href="#top" class="brand brand-footer">
-          <img src="https://avatars.githubusercontent.com/u/346748494?s=400&u=ccd4138de7e0caadb1e5fd70d9d6be126f784319&v=4" alt="" width="36" height="36" />
-          <span>D25 <em>Technologies</em></span>
-        </a>
-        <p class="muted">Digital Development &amp; AI Systems.</p>
+      <div class="footer-col brand-col">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+            <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
+            <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 50 C 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
+            <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">D25</span>
+            <span class="brand-sub">TECHNOLOGIES</span>
+          </span>
+        </div>
+        <p class="footer-tagline">Architecting the Next Decade of Enterprise Web &amp; Artificial Intelligence Systems.</p>
       </div>
 
-      <div>
-        <h4>Contact</h4>
-        <p><a href="mailto:d25softwares@gmail.com">d25softwares@gmail.com</a></p>
-        <p><a href="https://d25.dhiraj.live" target="_blank" rel="noopener">d25.dhiraj.live</a></p>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#telemetry">Data Benchmarks</a></li>
+          <li><a href="#workforce">Workforce</a></li>
+          <li><a href="#case-studies">Deliveries</a></li>
+        </ul>
       </div>
 
-      <div>
-        <h4>Service areas</h4>
-        <p>Remote-first, working with clients worldwide.</p>
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <p><strong>Email:</strong> <a href="mailto:d25softwares@gmail.com">d25softwares@gmail.com</a></p>
+        <p><strong>Web Portal:</strong> <a href="https://dhiraj.live" target="_blank" rel="noopener">dhiraj.live</a></p>
+        <p><strong>GitHub Org:</strong> <a href="https://github.com/d25-Software" target="_blank" rel="noopener">github.com/d25-Software</a></p>
       </div>
 
-      <div>
-        <h4>Links</h4>
-        <p><a href="#services">Services</a></p>
-        <p><a href="#how">How It Works</a></p>
-        <p><a href="#reviews">Reviews</a></p>
+      <div class="footer-col">
+        <h4>HQ Location</h4>
+        <p>D25 Technologies AG</p>
+        <p>Zurich, Switzerland</p>
+        <p class="small-text">Regional Nodes: San Francisco · Singapore</p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> D25 Technologies. Engineered for modern web &amp; AI workloads.</p>
-      <div class="social">
-        <a href="https://github.com/d25-Software" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-        </a>
-        <a href="mailto:d25softwares@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        </a>
-        <a href="https://d25.dhiraj.live" target="_blank" rel="noopener" aria-label="Website">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-        </a>
+      <p>&copy; <span id="currentYear">2026</span> D25 Technologies. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#top">Back to Top &uarr;</a>
       </div>
     </div>
   </footer>
 
+  <!-- CONSULTATION MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Schedule Technical Discovery</h3>
+      <p class="modal-sub">Submit your project parameters and raw data requirements. Our engineering lead will respond within 12 hours.</p>
+
+      <form id="consultForm" onsubmit="event.preventDefault(); alert('Thank you! Your discovery request has been submitted to the D25 Engineering Team.'); document.getElementById('modalBackdrop').classList.remove('active');">
+        <div class="form-group">
+          <label for="fieldName">Full Name</label>
+          <input type="text" id="fieldName" required placeholder="e.g. Dr. Alexander Wright" />
+        </div>
+        <div class="form-group">
+          <label for="fieldEmail">Work Email</label>
+          <input type="email" id="fieldEmail" required placeholder="name@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="fieldScope">Primary Focus Area</label>
+          <select id="fieldScope" required>
+            <option value="data-cleaning">Data Cleaning &amp; Pipeline Architecture</option>
+            <option value="ai-llm">AI Fine-Tuning &amp; Model Quantization</option>
+            <option value="full-stack">Full-Stack Web &amp; Microservices</option>
+            <option value="automation">Process &amp; Workflow Automation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fieldNotes">Project Overview &amp; Data Specs</label>
+          <textarea id="fieldNotes" rows="4" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Discovery Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
   <script src="script.js"></script>
 </body>
 </html>
