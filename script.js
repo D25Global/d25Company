@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Update Current Footer Year
+  // Update Footer Year
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Mobile Navigation Menu Toggle
+  // Navigation Menu Toggle
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
 
@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
       menuToggle.setAttribute('aria-expanded', isActive);
     });
 
-    // Close menu when clicking links
     navMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('active');
@@ -51,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initializing Chart.js Data Telemetry
+  // Telemetry Line Chart Integration
   const telemetryCtx = document.getElementById('telemetryChart');
   let telemetryChartInstance = null;
 
@@ -130,7 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Toggle Telemetry Tabs
     const btnChartData = document.getElementById('btnChartData');
     const btnChartModel = document.getElementById('btnChartModel');
 
@@ -151,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initializing Workforce Doughnut Chart
+  // Workforce Doughnut Chart Integration
   const workforceCtx = document.getElementById('workforceChart');
   if (workforceCtx && typeof Chart !== 'undefined') {
     new Chart(workforceCtx, {
@@ -161,10 +159,10 @@ document.addEventListener('DOMContentLoaded', () => {
         datasets: [{
           data: [45, 35, 40, 20],
           backgroundColor: [
-            '#B81D34', // Brand Crimson Red
-            '#6E6862', // Industrial Taupe
-            '#4A4540', // Dark Taupe
-            '#1A1816'  // Charcoal Ink
+            '#B81D34',
+            '#6E6862',
+            '#4A4540',
+            '#1A1816'
           ],
           borderWidth: 2,
           borderColor: '#FFFFFF'
