@@ -3,51 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0A0A" />
   <title>D25 Technologies — Digital Engineering & AI Systems</title>
   <link rel="icon" type="image/png" href="./assets/D25 Square.png">
   <meta name="description" content="D25 Technologies is a Swiss-headquartered technology studio architecting web systems, custom machine learning pipelines, and scalable microservices." />
-  
-  <!-- Fonts & Icons -->
+
+  <!-- Reveal animations only hide content when JS is running -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Chart.js for Interactive Data Visualizations -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 
   <!-- External Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- TOP METRIC TICKER -->
-  <aside class="metric-bar" aria-label="Live System Telemetry">
-    <div class="container metric-flex">
-      <div class="metric-item">
-        <span class="pulse-dot"></span>
-        <span class="label">System SLA Status:</span>
-        <strong class="val">99.98% Operational</strong>
-      </div>
-      <div class="metric-item">
-        <span class="label">Data Cleaning Integrity:</span>
-        <strong class="val">&gt; 99.4% Verified</strong>
-      </div>
-      <div class="metric-item">
-        <span class="label">Quantized Model Latency:</span>
-        <strong class="val">&lt; 120ms Baseline</strong>
-      </div>
-      <div class="metric-item">
-        <span class="label">Engineering Nodes:</span>
-        <strong class="val">Zurich · SF · Singapore</strong>
-      </div>
-    </div>
-  </aside>
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- HEADER NAVIGATION -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="D25 Technologies Home">
-        <svg width="40" height="40" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
           <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
           <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 50 C 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
           <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -65,55 +48,46 @@
         <a href="#workforce">Workforce &amp; Leadership</a>
         <a href="#case-studies">Deliveries</a>
         <a href="#reviews">Client Reviews</a>
-        <button class="btn btn-primary btn-sm" id="openModalBtn">Request Proposals</button>
+        <button class="btn btn-primary btn-sm" id="openModalBtn" type="button">Request Proposals</button>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO SECTION -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1 class="hero-title">
-            Precision engineering for raw data, microservices &amp; <span class="accent-text">AI deployments.</span>
-          </h1>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-          <p class="hero-lead">
-            D25 Technologies builds high-throughput data cleaning pipelines, quantized LLM inference engines, and enterprise web applications backed by strict SLAs and zero-downtime deployment pipelines.
-          </p>
+      <div class="container hero-content">
+        <span class="hero-eyebrow"><span class="pulse-dot"></span>Swiss-headquartered technology studio</span>
 
-          <div class="hero-actions">
-            <button class="btn btn-primary" id="heroCtaBtn">Initiate Project Discovery</button>
-            <a href="#telemetry" class="btn btn-outline">Explore Live Metrics &rarr;</a>
-          </div>
+        <h1 class="hero-title">
+          Precision engineering for raw data, microservices &amp; <span class="accent-text">AI deployments.</span>
+        </h1>
 
-          <div class="client-strip">
-            <span class="strip-label">TRUSTED BY DATA-INTENSIVE ORGANISATIONS</span>
-            <div class="strip-items">
-              <span>FINTECH LABS</span>
-              <span>•</span>
-              <span>BIO-HEALTH DATA</span>
-              <span>•</span>
-              <span>GLOBAL LOGISTICS</span>
-              <span>•</span>
-              <span>SaaS ENTERPRISES</span>
-            </div>
-          </div>
+        <p class="hero-lead">
+          D25 Technologies builds high-throughput data cleaning pipelines, quantized LLM inference engines, and enterprise web applications backed by strict SLAs and zero-downtime deployment pipelines.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="heroCtaBtn" type="button">Initiate Project Discovery</button>
+          <a href="#telemetry" class="btn btn-outline btn-lg">Explore Live Metrics &rarr;</a>
         </div>
+      </div>
 
-        <!-- HERO OFFICE IMAGE SHOWCASE -->
-        <div class="hero-card-panel">
+      <!-- HERO OFFICE IMAGE SHOWCASE -->
+      <div class="container hero-visual-wrap">
+        <div class="hero-card-panel" id="heroVisual">
           <div class="panel-header">
             <span class="panel-title">SWISS HEADQUARTERS &amp; LABS</span>
             <span class="panel-status">ZURICH NODE</span>
           </div>
           <div class="office-image-box">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="D25 Enterprise Office Workspace" class="office-img" />
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80" alt="D25 Enterprise Office Workspace" class="office-img" />
             <div class="image-overlay-tag">
               <span class="pulse-dot"></span> 140+ Engineers Active Across Zurich, SF &amp; Singapore
             </div>
@@ -130,10 +104,47 @@
           </div>
         </div>
       </div>
+
+      <div class="container">
+        <div class="client-strip">
+          <span class="strip-label">TRUSTED BY DATA-INTENSIVE ORGANISATIONS</span>
+          <div class="strip-items">
+            <span>FINTECH LABS</span>
+            <span aria-hidden="true">•</span>
+            <span>BIO-HEALTH DATA</span>
+            <span aria-hidden="true">•</span>
+            <span>GLOBAL LOGISTICS</span>
+            <span aria-hidden="true">•</span>
+            <span>SaaS ENTERPRISES</span>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- LIVE SYSTEM TELEMETRY STRIP -->
+    <aside class="metric-bar" aria-label="Live System Telemetry">
+      <div class="container metric-flex">
+        <div class="metric-item">
+          <strong class="val"><span class="pulse-dot"></span>99.98% Operational</strong>
+          <span class="label">System SLA Status</span>
+        </div>
+        <div class="metric-item">
+          <strong class="val">&gt; 99.4% Verified</strong>
+          <span class="label">Data Cleaning Integrity</span>
+        </div>
+        <div class="metric-item">
+          <strong class="val">&lt; 120ms Baseline</strong>
+          <span class="label">Quantized Model Latency</span>
+        </div>
+        <div class="metric-item">
+          <strong class="val">Zurich · SF · Singapore</strong>
+          <span class="label">Engineering Nodes</span>
+        </div>
+      </div>
+    </aside>
+
     <!-- CAPABILITIES SECTION -->
-    <section class="section section-bordered" id="capabilities">
+    <section class="section section-light" id="capabilities">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">CORE TECHNICAL PILLARS</span>
@@ -182,7 +193,7 @@
     </section>
 
     <!-- TELEMETRY & CHARTS SECTION -->
-    <section class="section section-soft" id="telemetry">
+    <section class="section section-alt" id="telemetry">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">QUALITY &amp; PERFORMANCE BENCHMARKS</span>
@@ -191,35 +202,35 @@
         </div>
 
         <div class="chart-wrapper-box">
-          <div class="chart-controls">
-            <button class="chart-tab active" id="btnChartData">Data Cleaning Efficiency</button>
-            <button class="chart-tab" id="btnChartModel">Model Inference Latency</button>
+          <div class="chart-controls" role="group" aria-label="Chart view">
+            <button class="chart-tab active" id="btnChartData" type="button" aria-pressed="true">Data Cleaning Efficiency</button>
+            <button class="chart-tab" id="btnChartModel" type="button" aria-pressed="false">Model Inference Latency</button>
           </div>
 
           <div class="chart-canvas-container">
-            <canvas id="telemetryChart" height="280"></canvas>
+            <canvas id="telemetryChart" role="img" aria-label="Line chart comparing D25 benchmarks against baseline"></canvas>
           </div>
 
           <div class="chart-meta-grid">
             <div class="meta-box">
               <span class="meta-title">Data Sanitization Accuracy</span>
               <strong class="meta-value">&gt; 99.4% Integrity</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+              <span class="meta-status passed">Passed</span>
             </div>
             <div class="meta-box">
               <span class="meta-title">Model Inference Time</span>
               <strong class="meta-value">&lt; 120ms (Quantized)</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+              <span class="meta-status passed">Passed</span>
             </div>
             <div class="meta-box">
               <span class="meta-title">Web Performance Score</span>
               <strong class="meta-value">&gt; 95+ Lighthouse</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+              <span class="meta-status passed">Passed</span>
             </div>
             <div class="meta-box">
               <span class="meta-title">Automated Test Coverage</span>
               <strong class="meta-value">&gt; 90% Unit &amp; E2E</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
+              <span class="meta-status passed">Passed</span>
             </div>
           </div>
         </div>
@@ -227,7 +238,7 @@
     </section>
 
     <!-- WORKFORCE & LEADERSHIP SECTION -->
-    <section class="section section-bordered" id="workforce">
+    <section class="section section-light" id="workforce">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">OUR WORKFORCE &amp; LEADERSHIP</span>
@@ -240,17 +251,17 @@
             <h3>Domain Distribution</h3>
             <p class="subtext">Team allocation across active client projects</p>
             <div class="chart-canvas-container-sm">
-              <canvas id="workforceChart"></canvas>
+              <canvas id="workforceChart" role="img" aria-label="Doughnut chart of team allocation by domain"></canvas>
             </div>
           </div>
 
           <div class="workforce-stats">
             <div class="wf-stat-card">
-              <span class="wf-num">140+</span>
+              <span class="wf-num" data-count="140" data-suffix="+">140+</span>
               <span class="wf-label">Full-time Engineers &amp; Data Scientists</span>
             </div>
             <div class="wf-stat-card">
-              <span class="wf-num">4</span>
+              <span class="wf-num" data-count="4">4</span>
               <span class="wf-label">Global Engineering Nodes (Switzerland HQ, SF, Singapore, Remote)</span>
             </div>
             <div class="wf-stat-card">
@@ -258,17 +269,16 @@
               <span class="wf-label">Continuous System Monitoring &amp; DevOps Coverage</span>
             </div>
             <div class="wf-stat-card">
-              <span class="wf-num">90%+</span>
+              <span class="wf-num" data-count="90" data-suffix="%+">90%+</span>
               <span class="wf-label">Strict Unit &amp; Integration Test Coverage Guarantee</span>
             </div>
           </div>
         </div>
 
-        <!-- DIVERSE LEADERSHIP & HOT HEADS GRID -->
+        <!-- LEADERSHIP GRID -->
         <div class="leadership-block">
           <h3 class="leadership-title">Core Systems Leadership</h3>
           <div class="team-grid">
-            <!-- Lead 1: Kishor Tiwari (No photo - typographic preview) -->
             <div class="team-card lead-highlight">
               <div class="no-photo-preview">
                 <span class="preview-initials">KT</span>
@@ -282,7 +292,6 @@
               </div>
             </div>
 
-            <!-- Lead 2: Lin Wei -->
             <div class="team-card">
               <div class="no-photo-preview">
                 <span class="preview-initials">LW</span>
@@ -296,7 +305,6 @@
               </div>
             </div>
 
-            <!-- Lead 3: Mateo Hernandez -->
             <div class="team-card">
               <div class="no-photo-preview">
                 <span class="preview-initials">MH</span>
@@ -310,7 +318,6 @@
               </div>
             </div>
 
-            <!-- Lead 4: Max Sterling -->
             <div class="team-card">
               <div class="no-photo-preview">
                 <span class="preview-initials">MS</span>
@@ -324,7 +331,6 @@
               </div>
             </div>
 
-            <!-- Lead 5: Amara Diallo -->
             <div class="team-card">
               <div class="no-photo-preview">
                 <span class="preview-initials">AD</span>
@@ -343,9 +349,10 @@
     </section>
 
     <!-- DELIVERIES SECTION -->
-    <section class="section section-soft" id="case-studies">
+    <section class="section section-dark" id="case-studies">
       <div class="container">
         <div class="section-header">
+          <span class="eyebrow">PRODUCTION DELIVERIES</span>
           <h2>Proven production systems delivered to market.</h2>
           <p class="section-lead">Every D25 engagement delivers measurable speedups, automated data handling, and robust infrastructure.</p>
         </div>
@@ -406,20 +413,21 @@
     </section>
 
     <!-- CLIENT TESTIMONIALS -->
-    <section class="section section-bordered" id="reviews">
+    <section class="section section-alt" id="reviews">
       <div class="container">
         <div class="section-header">
+          <span class="eyebrow">CLIENT REVIEWS</span>
           <h2>What technology leaders say about working with D25.</h2>
         </div>
 
         <div class="reviews-grid">
           <figure class="review-card">
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>
               "D25 Technologies redesigned our core data sanitization engine. Their adherence to exact benchmarks and SLAs transformed our processing latency from seconds to milliseconds."
             </blockquote>
             <figcaption class="review-user-info">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Elena Rostova" class="avatar-img" />
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Elena Rostova" class="avatar-img" loading="lazy" />
               <div class="review-meta">
                 <strong>Elena Rostova</strong>
                 <span>Head of Data Engineering, Fintech Europe</span>
@@ -428,12 +436,12 @@
           </figure>
 
           <figure class="review-card">
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>
               "The speed and technical competence of the D25 team are unmatched. They delivered a fully fine-tuned LLM system and clean frontend on time with zero downtime."
             </blockquote>
             <figcaption class="review-user-info">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Marcus Vance" class="avatar-img" />
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Marcus Vance" class="avatar-img" loading="lazy" />
               <div class="review-meta">
                 <strong>Marcus Vance</strong>
                 <span>VP of Product, CloudScale AI</span>
@@ -442,12 +450,12 @@
           </figure>
 
           <figure class="review-card">
-            <div class="review-stars">★★★★★</div>
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
             <blockquote>
               "Their team works like an extension of our internal engineering group. Clear code reviews, comprehensive test coverage, and transparent data telemetry."
             </blockquote>
             <figcaption class="review-user-info">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80" alt="Dr. Sarah Jenkins" class="avatar-img" />
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80" alt="Dr. Sarah Jenkins" class="avatar-img" loading="lazy" />
               <div class="review-meta">
                 <strong>Dr. Sarah Jenkins</strong>
                 <span>CTO, BioHealth Analytics</span>
@@ -460,13 +468,14 @@
 
     <!-- CONTACT CTA -->
     <section class="cta-section">
+      <div class="cta-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="cta-box">
           <h2>Ready to architect your next AI or software initiative?</h2>
           <p>Partner with D25 Technologies for data cleaning, custom AI fine-tuning, and robust full-stack applications.</p>
           <div class="cta-actions">
-            <button class="btn btn-primary btn-lg" id="ctaModalBtn">Schedule Technical Consultation</button>
-            <a href="mailto:d25softwares@gmail.com" class="btn btn-outline-white">Email Engineering Team</a>
+            <button class="btn btn-primary btn-lg" id="ctaModalBtn" type="button">Schedule Technical Consultation</button>
+            <a href="mailto:d25softwares@gmail.com" class="btn btn-outline-white btn-lg">Email Engineering Team</a>
           </div>
         </div>
       </div>
@@ -478,9 +487,9 @@
     <div class="container footer-grid">
       <div class="footer-col brand-col">
         <div class="brand">
-          <svg width="32" height="32" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
-            <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
-            <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
+          <svg width="30" height="30" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+            <rect width="100" height="100" rx="16" fill="#FAF8F5" stroke="#E4DFD7" stroke-width="2"/>
+            <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 50 C 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
             <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
           </svg>
@@ -526,36 +535,46 @@
   </footer>
 
   <!-- CONSULTATION MODAL -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
-      <h3 id="modalTitle">Schedule Technical Discovery</h3>
-      <p class="modal-sub">Submit your project parameters and raw data requirements. Our engineering lead will respond within 12 hours.</p>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-content" id="modalContent">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">&times;</button>
 
-      <form id="consultForm" onsubmit="event.preventDefault(); alert('Thank you! Your discovery request has been submitted to Kishor Tiwari and the D25 Engineering Team.'); document.getElementById('modalBackdrop').classList.remove('active');">
-        <div class="form-group">
-          <label for="fieldName">Full Name</label>
-          <input type="text" id="fieldName" required placeholder="e.g. Dr. Alexander Wright" />
-        </div>
-        <div class="form-group">
-          <label for="fieldEmail">Work Email</label>
-          <input type="email" id="fieldEmail" required placeholder="name@company.com" />
-        </div>
-        <div class="form-group">
-          <label for="fieldScope">Primary Focus Area</label>
-          <select id="fieldScope" required>
-            <option value="data-cleaning">Data Cleaning &amp; Pipeline Architecture</option>
-            <option value="ai-llm">AI Fine-Tuning &amp; Model Quantization</option>
-            <option value="full-stack">Full-Stack Web &amp; Microservices</option>
-            <option value="automation">Process &amp; Workflow Automation</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="fieldNotes">Project Overview &amp; Data Specs</label>
-          <textarea id="fieldNotes" rows="4" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Submit Discovery Request</button>
-      </form>
+      <div class="modal-body">
+        <h3 id="modalTitle">Schedule Technical Discovery</h3>
+        <p class="modal-sub">Submit your project parameters and raw data requirements. Our engineering lead will respond within 12 hours.</p>
+
+        <form id="consultForm">
+          <div class="form-group">
+            <label for="fieldName">Full Name</label>
+            <input type="text" id="fieldName" required placeholder="e.g. Dr. Alexander Wright" />
+          </div>
+          <div class="form-group">
+            <label for="fieldEmail">Work Email</label>
+            <input type="email" id="fieldEmail" required placeholder="name@company.com" />
+          </div>
+          <div class="form-group">
+            <label for="fieldScope">Primary Focus Area</label>
+            <select id="fieldScope" required>
+              <option value="data-cleaning">Data Cleaning &amp; Pipeline Architecture</option>
+              <option value="ai-llm">AI Fine-Tuning &amp; Model Quantization</option>
+              <option value="full-stack">Full-Stack Web &amp; Microservices</option>
+              <option value="automation">Process &amp; Workflow Automation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fieldNotes">Project Overview &amp; Data Specs</label>
+            <textarea id="fieldNotes" rows="4" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Submit Discovery Request</button>
+        </form>
+      </div>
+
+      <div class="form-success" role="status" aria-live="polite">
+        <div class="success-icon" aria-hidden="true"></div>
+        <h3>Request received</h3>
+        <p>Thank you! Your discovery request has been submitted to Kishor Tiwari and the D25 Engineering Team.</p>
+        <button type="button" class="btn btn-primary btn-block" id="successCloseBtn">Done</button>
+      </div>
     </div>
   </div>
 
