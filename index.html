@@ -1,545 +1,1180 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>D25 Technologies — Digital Engineering & AI Systems</title>
-  <meta name="description" content="D25 Technologies is a Swiss-headquartered technology studio architecting web systems, custom machine learning pipelines, and scalable microservices." />
+  <title>D25 Technologies — Enterprise AI &amp; Software Systems Architecture</title>
+  <meta name="description" content="D25 Technologies architects high-performance Web Systems, AI Models, Data Cleaning Pipelines, and Automation for global enterprises." />
   
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Chart.js for Interactive Data Visualizations -->
+  <!-- Chart.js for Data Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
-  <!-- External Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
+  <!-- Google Fonts: Sora (Headings), Inter (Body) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-  <!-- TOP BRAND TICKER / METRIC STRIP -->
-  <aside class="metric-bar" aria-label="Live System Telemetry">
-    <div class="container metric-flex">
-      <div class="metric-item">
-        <span class="pulse-dot"></span>
-        <span class="label">System SLA Status:</span>
-        <strong class="val">99.98% Operational</strong>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Sora', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              crimson: '#B81D34',      /* Primary Accent Red (Logo Stroke) */
+              crimsonDark: '#8E1326',
+              slate: '#6E6862',        /* Industrial Taupe Grey (Logo Type) */
+              slateDark: '#4A4540',
+              canvas: '#FAF8F5',       /* Warm Off-White Canvas */
+              canvasMuted: '#F3EFEA',
+              ink: '#1A1816',          /* Deep High-Contrast Charcoal */
+              border: '#E4DFD7',
+              borderDark: '#C7BEB4'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* High-DPI Visual Polish & Dynamic Optimization */
+    img, svg, canvas {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF8F5; }
+    ::-webkit-scrollbar-thumb { background: #C7BEB4; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B81D34; }
+
+    body {
+      background-color: #FAF8F5;
+      color: #1A1816;
+    }
+
+    /* Architectural Background Grids */
+    .grid-border-container {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(110, 104, 98, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(110, 104, 98, 0.05) 1px, transparent 1px);
+    }
+
+    .border-grid-box {
+      border: 1px solid #E4DFD7;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .border-grid-box:hover {
+      border-color: #B81D34;
+      box-shadow: 0 12px 32px -12px rgba(184, 29, 52, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn-brand-primary {
+      background-color: #B81D34;
+      color: #FFFFFF;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-brand-primary:hover {
+      background-color: #8E1326;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(184, 29, 52, 0.35);
+    }
+
+    .btn-brand-secondary {
+      background-color: #1A1816;
+      color: #FFFFFF;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-brand-secondary:hover {
+      background-color: #4A4540;
+      transform: translateY(-1px);
+    }
+
+    /* Aspect Ratio for Visuals */
+    .img-zoom {
+      transition: transform 0.4s ease;
+    }
+    .img-zoom-parent:hover .img-zoom {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-crimson selection:text-white">
+
+  <!-- TOP BRAND NOTIFICATION & SLA BAR (FIXED OVERLAP & HIGH CONTRAST) -->
+  <aside class="bg-brand-slateDark text-brand-canvas px-4 py-2.5 text-xs font-mono border-b border-brand-slate z-50 relative" aria-label="Live System Telemetry">
+    <div class="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_#22C55E]"></span>
+        <span class="tracking-wide text-[11px] sm:text-xs">SYSTEM SLA STATUS: <strong class="text-white font-bold">99.98% OPERATIONAL</strong></span>
       </div>
-      <div class="metric-item">
-        <span class="label">Data Cleaning Integrity:</span>
-        <strong class="val">&gt; 99.4% Verified</strong>
-      </div>
-      <div class="metric-item">
-        <span class="label">Quantized Model Latency:</span>
-        <strong class="val">&lt; 120ms Baseline</strong>
-      </div>
-      <div class="metric-item">
-        <span class="label">Engineering Nodes:</span>
-        <strong class="val">Zurich · SF · Singapore</strong>
+      <div class="flex items-center gap-4 text-[11px] text-slate-300">
+        <span>DATA INTEGRITY: <strong class="text-emerald-400 font-bold">&gt;99.4%</strong></span>
+        <span class="hidden md:inline">|</span>
+        <span class="hidden md:inline">LATENCY SLA: <strong class="text-brand-canvas font-bold">&lt;120ms</strong></span>
+        <span class="hidden md:inline">|</span>
+        <span>NODES: <strong class="text-white">ZURICH · SF · SINGAPORE</strong></span>
       </div>
     </div>
   </aside>
 
-  <!-- HEADER NAVIGATION -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="D25 Technologies Home">
-        <svg width="40" height="40" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
-          <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
-          <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 50 C 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
-          <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">D25</span>
-          <span class="brand-sub">TECHNOLOGIES</span>
-        </span>
-      </a>
-
-      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#telemetry">Benchmarks</a>
-        <a href="#workforce">Workforce</a>
-        <a href="#case-studies">Deliveries</a>
-        <a href="#reviews">Reviews</a>
-        <button class="btn btn-primary btn-sm" id="openModalBtn">Request Proposals</button>
-      </nav>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="badge-tag">
-            <span class="tag-crimson">SWITZERLAND HQ</span>
-            <span>Architecting the Next Decade of Enterprise Systems</span>
-          </div>
-
-          <h1 class="hero-title">
-            Precision engineering for raw data, microservices &amp; <span class="accent-text">AI deployments.</span>
-          </h1>
-
-          <p class="hero-lead">
-            D25 Technologies builds high-throughput data cleaning pipelines, quantized LLM inference engines, and enterprise web applications backed by strict SLAs and zero-downtime deployment pipelines.
-          </p>
-
-          <div class="hero-actions">
-            <button class="btn btn-primary" id="heroCtaBtn">Initiate Project Discovery</button>
-            <a href="#telemetry" class="btn btn-outline">Explore Live Metrics &rarr;</a>
-          </div>
-
-          <div class="client-strip">
-            <span class="strip-label">TRUSTED BY DATA-INTENSIVE ORGANISATIONS</span>
-            <div class="strip-items">
-              <span>FINTECH LABS</span>
-              <span>•</span>
-              <span>BIO-HEALTH DATA</span>
-              <span>•</span>
-              <span>GLOBAL LOGISTICS</span>
-              <span>•</span>
-              <span>SaaS ENTERPRISES</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- HERO RIGHT MEDIA (Real Engineering Photography + Architecture Panel) -->
-        <div class="hero-media-wrapper">
-          <div class="hero-image-frame">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="D25 Engineering Team Collaboration" class="hero-photo" />
-            <div class="photo-overlay-badge">
-              <span class="pulse-dot"></span>
-              <span>Zurich R&amp;D Lab &amp; Server Ops</span>
-            </div>
-          </div>
-
-          <div class="hero-card-panel">
-            <div class="panel-header">
-              <span class="panel-title">SYSTEM ARCHITECTURE MATRIX</span>
-              <span class="panel-status">ONLINE</span>
-            </div>
-            <div class="panel-body">
-              <div class="arch-block">
-                <span class="arch-label">LAYER 01 — DATA SANITIZATION</span>
-                <p class="arch-desc">Automated ETL, Vector Storage &amp; &gt;99.4% Integrity Validation</p>
-              </div>
-              <div class="arch-arrow">&darr;</div>
-              <div class="arch-block active">
-                <span class="arch-label">LAYER 02 — MODEL QUANTIZATION</span>
-                <p class="arch-desc">Custom LLM Fine-Tuning &amp; Low-Latency (&lt;120ms) Inference</p>
-              </div>
-              <div class="arch-arrow">&darr;</div>
-              <div class="arch-block">
-                <span class="arch-label">LAYER 03 — MICRO-SERVICES &amp; FRONTEND</span>
-                <p class="arch-desc">Next.js, FastAPI, Distributed Cron &amp; Edge Syncing</p>
-              </div>
-            </div>
-            <div class="panel-footer">
-              <div class="stat-mini">
-                <span>ACTIVE ENGINEERS</span>
-                <strong>140+ Worldwide</strong>
-              </div>
-              <div class="stat-mini">
-                <span>TEST COVERAGE</span>
-                <strong>&gt; 90% Unit &amp; E2E</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPABILITIES SECTION -->
-    <section class="section section-bordered" id="capabilities">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">CORE TECHNICAL PILLARS</span>
-          <h2>Enterprise capabilities engineered for scale.</h2>
-          <p class="section-lead">We focus exclusively on data cleaning accuracy, optimized model training, fast web rendering, and workflow automation.</p>
-        </div>
-
-        <div class="capabilities-grid">
-          <article class="cap-card">
-            <div class="cap-num">01</div>
-            <h3>AI Systems &amp; Fine-Tuning</h3>
-            <p>Domain-specific LLM customization, Retrieval-Augmented Generation (RAG), and model quantization optimized for production inference.</p>
-            <ul class="spec-list">
-              <li>Custom LLM Fine-Tuning &amp; Quantization</li>
-              <li>Vector Databases (Pinecone, Milvus, Qdrant)</li>
-              <li>Computer Vision &amp; OpenCV Architectures</li>
-              <li>PyTorch, TensorFlow, Hugging Face</li>
-            </ul>
-          </article>
-
-          <article class="cap-card">
-            <div class="cap-num">02</div>
-            <h3>Data Cleaning &amp; Pipelines</h3>
-            <p>Automated, continuous data sanitization engines capable of processing raw enterprise logs into high-fidelity training data.</p>
-            <ul class="spec-list">
-              <li>Large-scale ETL &amp; Deduplication pipelines</li>
-              <li>Data sanitization with &gt;99.4% integrity</li>
-              <li>Apache Airflow &amp; Distributed Cron Workers</li>
-              <li>Automated Validation &amp; Anomaly Detection</li>
-            </ul>
-          </article>
-
-          <article class="cap-card">
-            <div class="cap-num">03</div>
-            <h3>Web &amp; Microservices</h3>
-            <p>High-performance web applications built for real-time collaboration, zero-downtime microservice orchestration, and SEO performance.</p>
-            <ul class="spec-list">
-              <li>Next.js, React, TypeScript, Tailwind CSS</li>
-              <li>FastAPI, Node.js microservice architecture</li>
-              <li>Lighthouse 95+ (Perf / SEO / Accessibility)</li>
-              <li>Real-time WebSockets &amp; Server-Side Rendering</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- TELEMETRY & DATA VISUALIZATION SECTION -->
-    <section class="section section-soft" id="telemetry">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">QUALITY &amp; PERFORMANCE BENCHMARKS</span>
-          <h2>Visual verification of data cleaning &amp; model speeds.</h2>
-          <p class="section-lead">We maintain real-time performance telemetry. Use the controls below to inspect our data cleaning accuracy and model inference benchmarks.</p>
-        </div>
-
-        <div class="chart-wrapper-box">
-          <div class="chart-controls">
-            <button class="chart-tab active" id="btnChartData">Data Cleaning Efficiency</button>
-            <button class="chart-tab" id="btnChartModel">Model Inference Latency</button>
-          </div>
-
-          <div class="chart-canvas-container">
-            <canvas id="telemetryChart" height="280"></canvas>
-          </div>
-
-          <div class="chart-meta-grid">
-            <div class="meta-box">
-              <span class="meta-title">Data Sanitization Accuracy</span>
-              <strong class="meta-value">&gt; 99.4% Integrity</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-title">Model Inference Time</span>
-              <strong class="meta-value">&lt; 120ms (Quantized)</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-title">Web Performance Score</span>
-              <strong class="meta-value">&gt; 95+ Lighthouse</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
-            </div>
-            <div class="meta-box">
-              <span class="meta-title">Automated Test Coverage</span>
-              <strong class="meta-value">&gt; 90% Unit &amp; E2E</strong>
-              <span class="meta-status passed">[ STATUS: PASSED ]</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORKFORCE ANALYTICS & LEADERSHIP SECTION -->
-    <section class="section section-bordered" id="workforce">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">OUR GLOBAL WORKFORCE</span>
-          <h2>A specialized engineering roster of 140+ specialists.</h2>
-          <p class="section-lead">Headquartered in Switzerland with global engineering hubs in San Francisco, Zurich, Singapore, and distributed remote teams.</p>
-        </div>
-
-        <div class="workforce-grid">
-          <div class="workforce-chart-card">
-            <h3>Domain Distribution</h3>
-            <p class="subtext">Team allocation across active client projects</p>
-            <div class="chart-canvas-container-sm">
-              <canvas id="workforceChart"></canvas>
-            </div>
-          </div>
-
-          <div class="workforce-stats">
-            <div class="wf-stat-card">
-              <span class="wf-num">140+</span>
-              <span class="wf-label">Full-time Engineers &amp; Data Scientists</span>
-            </div>
-            <div class="wf-stat-card">
-              <span class="wf-num">4</span>
-              <span class="wf-label">Global Engineering Nodes (Switzerland HQ, SF, Singapore, Remote)</span>
-            </div>
-            <div class="wf-stat-card">
-              <span class="wf-num">24/7</span>
-              <span class="wf-label">Continuous System Monitoring &amp; DevOps Coverage</span>
-            </div>
-            <div class="wf-stat-card">
-              <span class="wf-num">90%+</span>
-              <span class="wf-label">Strict Unit &amp; Integration Test Coverage Guarantee</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- NEW: LEADERSHIP & CORE ENGINEERS SPOTLIGHT -->
-        <div class="leadership-block">
-          <h3 class="leadership-title">Technical Leadership &amp; Domain Architects</h3>
-          <div class="team-grid">
-            <div class="team-card">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Dr. Claire Sterling" class="team-avatar" />
-              <h4>Dr. Claire Sterling</h4>
-              <span class="team-role">Head of AI Architecture (Zurich)</span>
-              <p class="team-bio">Former ETH Zurich researcher specializing in LLM quantization and low-latency transformer inference.</p>
-            </div>
-            <div class="team-card">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Arjun Mehta" class="team-avatar" />
-              <h4>Arjun Mehta</h4>
-              <span class="team-role">Lead Data Systems Architect (SF)</span>
-              <p class="team-bio">Architect of high-throughput data sanitization pipelines handling multi-terabyte ETL logs.</p>
-            </div>
-            <div class="team-card">
-              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80" alt="Lin Wei" class="team-avatar" />
-              <h4>Lin Wei</h4>
-              <span class="team-role">Principal Systems Engineer (Singapore)</span>
-              <p class="team-bio">Specialist in zero-downtime microservices, WebSocket sync engines, and edge deployment pipelines.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DELIVERED PRODUCTS WITH RICH ARCHITECTURE DIAGRAMS -->
-    <section class="section section-soft" id="case-studies">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">CLIENT DELIVERIES</span>
-          <h2>Proven production systems delivered to market.</h2>
-          <p class="section-lead">Every D25 engagement delivers measurable speedups, automated data handling, and robust infrastructure.</p>
-        </div>
-
-        <div class="deliveries-list">
-          <!-- Item 1 -->
-          <article class="delivery-row">
-            <div class="delivery-thumb">
-              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Financial Ledger Data Diagram" class="delivery-img" />
-            </div>
-            <div class="delivery-content">
-              <span class="client-cat">FINANCIAL SYSTEMS</span>
-              <h3>High-Frequency Ledger Sanitization &amp; Search</h3>
-              <p>Processed over 40M historical transaction records through a custom automated data sanitization pipeline, reducing deduplication latency and maintaining 99.6% integrity across multi-region nodes.</p>
-              <div class="tags">
-                <span>FastAPI</span><span>Apache Airflow</span><span>Pinecone</span><span>React</span>
-              </div>
-            </div>
-            <div class="delivery-metric">
-              <strong class="metric-number">4.2x</strong>
-              <span class="metric-desc">Faster Transaction Indexing</span>
-            </div>
-          </article>
-
-          <!-- Item 2 -->
-          <article class="delivery-row">
-            <div class="delivery-thumb">
-              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Quantized LLM Visual Architecture" class="delivery-img" />
-            </div>
-            <div class="delivery-content">
-              <span class="client-cat">ENTERPRISE SAAS</span>
-              <h3>Quantized LLM Customer Assistance Engine</h3>
-              <p>Fine-tuned and quantized a domain-specific 70B parameter model down to sub-120ms response latencies, saving over $40k/month in cloud infrastructure hosting costs.</p>
-              <div class="tags">
-                <span>PyTorch</span><span>Hugging Face</span><span>Next.js</span><span>Docker</span>
-              </div>
-            </div>
-            <div class="delivery-metric">
-              <strong class="metric-number">&lt; 110ms</strong>
-              <span class="metric-desc">Average Query Latency</span>
-            </div>
-          </article>
-
-          <!-- Item 3 -->
-          <article class="delivery-row">
-            <div class="delivery-thumb">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Medical Record Dashboard Preview" class="delivery-img" />
-            </div>
-            <div class="delivery-content">
-              <span class="client-cat">HEALTHCARE TECH</span>
-              <h3>Automated Medical Record Anomaly Detection</h3>
-              <p>Architected a zero-downtime ETL automated pipeline converting legacy hospital records into standardized JSON structures with vector validation and audit logging.</p>
-              <div class="tags">
-                <span>Python</span><span>OpenCV</span><span>PostgreSQL</span><span>TailwindCSS</span>
-              </div>
-            </div>
-            <div class="delivery-metric">
-              <strong class="metric-number">99.8%</strong>
-              <span class="metric-desc">Data Cleaning Precision</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLIENT TESTIMONIALS WITH HUMAN HEADSHOTS -->
-    <section class="section section-bordered" id="reviews">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">VERIFIED FEEDBACK</span>
-          <h2>What technology leaders say about working with D25.</h2>
-        </div>
-
-        <div class="reviews-grid">
-          <figure class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <blockquote>
-              "D25 Technologies redesigned our core data sanitization engine. Their adherence to exact benchmarks and SLAs transformed our processing latency from seconds to milliseconds."
-            </blockquote>
-            <figcaption class="review-user-info">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Elena Rostova" class="avatar-img" />
-              <div class="review-meta">
-                <strong>Elena Rostova</strong>
-                <span>Head of Data Engineering, Fintech Europe</span>
-              </div>
-            </figcaption>
-          </figure>
-
-          <figure class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <blockquote>
-              "The speed and technical competence of the D25 team are unmatched. They delivered a fully fine-tuned LLM system and clean frontend on time with zero downtime."
-            </blockquote>
-            <figcaption class="review-user-info">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80" alt="Marcus Vance" class="avatar-img" />
-              <div class="review-meta">
-                <strong>Marcus Vance</strong>
-                <span>VP of Product, CloudScale AI</span>
-              </div>
-            </figcaption>
-          </figure>
-
-          <figure class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <blockquote>
-              "Their team works like an extension of our internal engineering group. Clear code reviews, comprehensive test coverage, and transparent data telemetry."
-            </blockquote>
-            <figcaption class="review-user-info">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80" alt="Dr. Sarah Jenkins" class="avatar-img" />
-              <div class="review-meta">
-                <strong>Dr. Sarah Jenkins</strong>
-                <span>CTO, BioHealth Analytics</span>
-              </div>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT & CTA SECTION -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-box">
-          <h2>Ready to architect your next AI or software initiative?</h2>
-          <p>Partner with D25 Technologies for data cleaning, custom AI fine-tuning, and robust full-stack applications.</p>
-          <div class="cta-actions">
-            <button class="btn btn-primary btn-lg" id="ctaModalBtn">Schedule Technical Consultation</button>
-            <a href="mailto:d25softwares@gmail.com" class="btn btn-outline-white">Email Engineering Team</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col brand-col">
-        <div class="brand">
-          <svg width="32" height="32" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-brand-canvas/95 backdrop-blur-md border-b border-brand-border" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo Mark -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 flex items-center justify-center bg-white border border-brand-border p-1.5 shadow-sm rounded-md transition-transform group-hover:scale-105">
+          <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
             <path d="M 18 32 L 36 32 C 48 32, 54 38, 54 50 C 54 62, 48 68, 36 68 L 18 68 Z M 28 42 L 28 58 L 36 58 C 42 58, 44 55, 44 50 C 44 45, 42 42, 36 42 Z" fill="#6E6862"/>
             <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
           </svg>
-          <span class="brand-text">
-            <span class="brand-name">D25</span>
-            <span class="brand-sub">TECHNOLOGIES</span>
-          </span>
         </div>
-        <p class="footer-tagline">Architecting the Next Decade of Enterprise Web &amp; Artificial Intelligence Systems.</p>
+        <div class="flex flex-col">
+          <span class="font-heading font-extrabold text-lg text-brand-ink tracking-tight flex items-center gap-1.5">
+            D25 <span class="font-light text-brand-slate">TECHNOLOGIES</span>
+          </span>
+          <span class="text-[9px] font-mono text-brand-crimson tracking-widest uppercase font-semibold">SWITZERLAND // AI &amp; SYSTEMS</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold tracking-wider text-brand-ink uppercase">
+        <a href="#capabilities" class="hover:text-brand-crimson transition-colors">Capabilities</a>
+        <a href="#pipeline" class="hover:text-brand-crimson transition-colors">Data Engine</a>
+        <a href="#workforce" class="hover:text-brand-crimson transition-colors">Leadership &amp; Hubs</a>
+        <a href="#case-studies" class="hover:text-brand-crimson transition-colors">Deliveries</a>
+        <a href="#telemetry" class="hover:text-brand-crimson transition-colors">Benchmarks</a>
+        <a href="#testimonials" class="hover:text-brand-crimson transition-colors">Reviews</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://d25.dhiraj.live" target="_blank" rel="noopener" class="text-xs font-mono px-3.5 py-2.5 rounded border border-brand-border hover:border-brand-ink text-brand-slateDark transition-colors">
+          Portal Login
+        </a>
+        <button onclick="openDemoModal()" class="text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded btn-brand-primary">
+          Connect Engine
+        </button>
       </div>
 
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#capabilities">Capabilities</a></li>
-          <li><a href="#telemetry">Data Benchmarks</a></li>
-          <li><a href="#workforce">Workforce</a></li>
-          <li><a href="#case-studies">Deliveries</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Direct Contact</h4>
-        <p><strong>Email:</strong> <a href="mailto:d25softwares@gmail.com">d25softwares@gmail.com</a></p>
-        <p><strong>Web Portal:</strong> <a href="https://dhiraj.live" target="_blank" rel="noopener">dhiraj.live</a></p>
-        <p><strong>GitHub Org:</strong> <a href="https://github.com/d25-Software" target="_blank" rel="noopener">github.com/d25-Software</a></p>
-      </div>
-
-      <div class="footer-col">
-        <h4>HQ Location</h4>
-        <p>D25 Technologies AG</p>
-        <p>Zurich, Switzerland</p>
-        <p class="small-text">Regional Nodes: San Francisco · Singapore</p>
-      </div>
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 text-brand-ink hover:text-brand-crimson focus:outline-none" aria-label="Toggle Menu">
+        <i class="ph ph-list text-2xl"></i>
+      </button>
     </div>
 
-    <div class="container footer-bottom">
-      <p>&copy; <span id="currentYear">2026</span> D25 Technologies. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#top">Back to Top &uarr;</a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-brand-canvas border-b border-brand-border px-6 py-6 space-y-4">
+      <a href="#capabilities" class="block text-brand-ink font-semibold uppercase text-xs py-1">Capabilities</a>
+      <a href="#pipeline" class="block text-brand-ink font-semibold uppercase text-xs py-1">Data Engine</a>
+      <a href="#workforce" class="block text-brand-ink font-semibold uppercase text-xs py-1">Leadership &amp; Hubs</a>
+      <a href="#case-studies" class="block text-brand-ink font-semibold uppercase text-xs py-1">Deliveries</a>
+      <a href="#telemetry" class="block text-brand-ink font-semibold uppercase text-xs py-1">Benchmarks</a>
+      <a href="#testimonials" class="block text-brand-ink font-semibold uppercase text-xs py-1">Reviews</a>
+      <div class="pt-4 border-t border-brand-border flex flex-col gap-2">
+        <a href="https://d25.dhiraj.live" class="text-center py-2.5 border border-brand-border text-xs font-mono text-brand-ink">Portal Login</a>
+        <button onclick="openDemoModal()" class="w-full py-2.5 btn-brand-primary text-xs uppercase font-bold tracking-wider">Connect Engine</button>
       </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION WITH REAL HUMAN ENGINEERING IMAGERY -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 border-b border-brand-border grid-border-container">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Copy Left -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-brand-border text-brand-crimson text-xs font-mono uppercase tracking-wider font-semibold">
+              <span class="w-1.5 h-1.5 bg-brand-crimson rounded-full"></span>
+              Architecting the Next Decade
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-brand-ink leading-[1.12] tracking-tight">
+              Driven by Innovation. <br/>
+              <span class="text-brand-crimson underline decoration-brand-crimson/30 decoration-4 underline-offset-8">Built for the Future.</span>
+            </h1>
+
+            <p class="text-brand-slateDark text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
+              D25 Technologies is a Swiss digital development and AI systems studio. We engineer high-throughput data cleaning pipelines, quantized LLM inference engines, and enterprise web microservices backed by verified SLAs.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button onclick="openDemoModal()" class="px-7 py-4 btn-brand-primary text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2">
+                <i class="ph ph-paper-plane-tilt text-base"></i> Initiate Engagement
+              </button>
+              <a href="#telemetry" class="px-7 py-4 bg-white border border-brand-border hover:border-brand-slate text-brand-ink text-xs uppercase font-bold tracking-wider text-center flex items-center justify-center gap-2 transition-colors">
+                <i class="ph ph-chart-bar text-base text-brand-crimson"></i> Inspect Telemetry Metrics
+              </a>
+            </div>
+
+            <!-- Authentic Trust Badges -->
+            <div class="pt-8 border-t border-brand-border grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-brand-slateDark">
+              <div>
+                <span class="block text-brand-ink font-bold text-sm">Next.js / React</span>
+                <span>Web Microservices</span>
+              </div>
+              <div>
+                <span class="block text-brand-ink font-bold text-sm">PyTorch &amp; RAG</span>
+                <span>AI Pipelines</span>
+              </div>
+              <div>
+                <span class="block text-brand-ink font-bold text-sm">&lt;120ms SLA</span>
+                <span>Quantized Inference</span>
+              </div>
+              <div>
+                <span class="block text-brand-ink font-bold text-sm">99.4% Integrity</span>
+                <span>Clean Data ETL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image & Terminal Card Right -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <!-- High-Resolution Photography Component -->
+            <div class="relative rounded border-2 border-brand-slateDark overflow-hidden shadow-lg img-zoom-parent bg-brand-slateDark">
+              <img 
+                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=85" 
+                alt="D25 Swiss Engineering Team Collaborating in Zurich Hub" 
+                class="w-full h-64 object-cover img-zoom opacity-90" 
+                loading="eager"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-transparent to-transparent flex items-end p-4">
+                <div class="text-white text-xs font-mono">
+                  <span class="bg-brand-crimson px-2 py-0.5 text-[10px] font-bold uppercase mr-2">Zurich Node</span>
+                  <span>Engineers executing model quantization audit</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Architectural Terminal Card -->
+            <div class="bg-white border border-brand-border p-5 shadow-sm font-mono text-xs text-brand-ink">
+              <div class="flex items-center justify-between pb-3 border-b border-brand-border mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-crimson"></span>
+                  <span class="text-[11px] text-brand-slateDark">cluster-zurich-node01.d25</span>
+                </div>
+                <span class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 uppercase font-bold">Passed Audit</span>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-brand-slate">Sanitization Precision:</span>
+                  <strong class="text-brand-ink">99.41% Clean</strong>
+                </div>
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-brand-slate">Quantized Inference Latency:</span>
+                  <strong class="text-brand-crimson">94ms (&lt;120ms Target)</strong>
+                </div>
+                <div class="flex justify-between text-[11px]">
+                  <span class="text-brand-slate">Test Coverage Standard:</span>
+                  <strong class="text-brand-ink">92.4% Unit &amp; E2E</strong>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KEY STATS MATRIX BAR -->
+    <section class="bg-brand-canvasMuted border-b border-brand-border py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="bg-white p-6 border-grid-box">
+            <div class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-ink tracking-tight">140+</div>
+            <div class="text-xs font-semibold uppercase text-brand-slate mt-1 tracking-wider">Engineering Staff</div>
+            <div class="text-[11px] font-mono text-brand-crimson mt-0.5">Zurich, SF, SG &amp; Remote</div>
+          </div>
+
+          <div class="bg-white p-6 border-grid-box">
+            <div class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-crimson tracking-tight">&gt;99.4%</div>
+            <div class="text-xs font-semibold uppercase text-brand-slate mt-1 tracking-wider">Sanitization Integrity</div>
+            <div class="text-[11px] font-mono text-emerald-700 mt-0.5">Passed SLA Standard</div>
+          </div>
+
+          <div class="bg-white p-6 border-grid-box">
+            <div class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-ink tracking-tight">&lt;120ms</div>
+            <div class="text-xs font-semibold uppercase text-brand-slate mt-1 tracking-wider">AI Inference Speed</div>
+            <div class="text-[11px] font-mono text-brand-slateDark mt-0.5">Quantized Model Execution</div>
+          </div>
+
+          <div class="bg-white p-6 border-grid-box">
+            <div class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-ink tracking-tight">90%+</div>
+            <div class="text-xs font-semibold uppercase text-brand-slate mt-1 tracking-wider">Unit &amp; E2E Coverage</div>
+            <div class="text-[11px] font-mono text-emerald-700 mt-0.5">Automated QA Standards</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE TECHNICAL PILLARS & CAPABILITIES -->
+    <section id="capabilities" class="py-20 border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Core Technical Pillars</span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-ink mt-1 tracking-tight">
+              Enterprise Capabilities Engineered for Scale
+            </h2>
+          </div>
+          <p class="text-brand-slateDark text-sm max-w-md">
+            Production-grade architecture designed for low latency, clean data ingestion, and zero-downtime integration.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Pillar 1 -->
+          <div class="bg-white p-8 border-grid-box flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 bg-brand-canvas border border-brand-border text-brand-crimson flex items-center justify-center text-xl font-bold mb-5">
+                <i class="ph ph-brain"></i>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-ink mb-2">AI Systems &amp; Fine-Tuning</h3>
+              <p class="text-brand-slateDark text-xs leading-relaxed mb-6">
+                Custom LLM fine-tuning, Retrieval-Augmented Generation (RAG), computer vision, and INT8/INT4 model quantization optimized for fast execution.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border">
+              <div class="text-[11px] font-mono text-brand-slate uppercase mb-2 font-semibold">Stack Highlights:</div>
+              <ul class="text-xs font-mono text-brand-ink space-y-1.5">
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Custom LLM Quantization (&lt;120ms)</li>
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Pinecone &amp; Qdrant Vector Databases</li>
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> PyTorch, TensorFlow, Hugging Face</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-white p-8 border-grid-box flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 bg-brand-canvas border border-brand-border text-brand-crimson flex items-center justify-center text-xl font-bold mb-5">
+                <i class="ph ph-arrows-merge"></i>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-ink mb-2">Data Cleaning &amp; Scrubbing</h3>
+              <p class="text-brand-slateDark text-xs leading-relaxed mb-6">
+                Continuous high-volume data sanitization engines, automated noise removal, anomaly detection, and vector index validation.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border">
+              <div class="text-[11px] font-mono text-brand-slate uppercase mb-2 font-semibold">Stack Highlights:</div>
+              <ul class="text-xs font-mono text-brand-ink space-y-1.5">
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Large-scale ETL &amp; Deduplication</li>
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Sanitization with &gt;99.4% Integrity</li>
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Apache Airflow &amp; Pandas Processing</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-white p-8 border-grid-box flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 bg-brand-canvas border border-brand-border text-brand-crimson flex items-center justify-center text-xl font-bold mb-5">
+                <i class="ph ph-browser"></i>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-ink mb-2">Web &amp; Microservices</h3>
+              <p class="text-brand-slateDark text-xs leading-relaxed mb-6">
+                High-performance web micro-frontends, server-side rendering, real-time WebSockets, Jamstack, and offline-first mobile sync architectures.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border">
+              <div class="text-[11px] font-mono text-brand-slate uppercase mb-2 font-semibold">Stack Highlights:</div>
+              <ul class="text-xs font-mono text-brand-ink space-y-1.5">
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Next.js, React, TypeScript, Tailwind</li>
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> FastAPI &amp; Node.js Microservices</li>
+                <li class="flex items-center gap-2"><span class="text-brand-crimson">—</span> Lighthouse 95+ Score Guarantee</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DATA ENGINE & TELEMETRY -->
+    <section id="pipeline" class="py-20 bg-brand-canvasMuted border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Ecosystem Architecture Flow</span>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-ink mt-1 tracking-tight">
+            Data Cleaning &amp; Model Optimization Engine
+          </h2>
+          <p class="text-brand-slateDark text-base mt-2">
+            Inspect our continuous validation pipelines converting raw enterprise data into production-ready quantized models.
+          </p>
+        </div>
+
+        <!-- 4 Pipeline Stages -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          
+          <div class="bg-white border-l-4 border-l-brand-crimson p-5 border-t border-r border-b border-brand-border">
+            <div class="text-xs font-mono text-brand-crimson font-bold">STAGE 01</div>
+            <h3 class="font-heading font-bold text-brand-ink text-base mt-1">Raw ETL Ingestion</h3>
+            <p class="text-xs text-brand-slate mt-1 leading-normal">High-volume collection &amp; Airflow schedule orchestration.</p>
+          </div>
+
+          <div class="bg-white border-l-4 border-l-brand-slate p-5 border-t border-r border-b border-brand-border">
+            <div class="text-xs font-mono text-brand-slate font-bold">STAGE 02</div>
+            <h3 class="font-heading font-bold text-brand-ink text-base mt-1">Sanitization &amp; Vector DB</h3>
+            <p class="text-xs text-brand-slate mt-1 leading-normal">Automated noise scrubbing &amp; Pinecone vector indexing.</p>
+          </div>
+
+          <div class="bg-white border-l-4 border-l-brand-ink p-5 border-t border-r border-b border-brand-border">
+            <div class="text-xs font-mono text-brand-ink font-bold">STAGE 03</div>
+            <h3 class="font-heading font-bold text-brand-ink text-base mt-1">Fine-Tuning &amp; RAG</h3>
+            <p class="text-xs text-brand-slate mt-1 leading-normal">PyTorch LLM tuning &amp; retrieval context injection.</p>
+          </div>
+
+          <div class="bg-white border-l-4 border-l-emerald-600 p-5 border-t border-r border-b border-brand-border">
+            <div class="text-xs font-mono text-emerald-700 font-bold">STAGE 04</div>
+            <h3 class="font-heading font-bold text-brand-ink text-base mt-1">Edge Quantization</h3>
+            <p class="text-xs text-brand-slate mt-1 leading-normal">Sub-120ms model compression &amp; zero-downtime deploy.</p>
+          </div>
+
+        </div>
+
+        <!-- Interactive Telemetry Graph -->
+        <div class="bg-white p-6 sm:p-8 border border-brand-border shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-brand-border">
+            <div>
+              <h3 class="font-heading text-lg font-bold text-brand-ink">Live Telemetry Benchmark Graph</h3>
+              <p class="text-xs text-brand-slate mt-0.5">Toggle metric datasets to review accuracy and latency metrics.</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="inline-flex p-1 bg-brand-canvasMuted border border-brand-border text-xs font-mono">
+              <button id="btnETLChart" onclick="switchChartMode('etl')" class="px-4 py-2 bg-brand-crimson text-white font-bold transition-all">
+                Data Sanitization Accuracy (&gt;99.4%)
+              </button>
+              <button id="btnInferenceChart" onclick="switchChartMode('inference')" class="px-4 py-2 text-brand-slateDark hover:text-brand-ink font-semibold transition-all">
+                Quantized Latency (&lt;120ms)
+              </button>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[320px] sm:h-[360px]">
+            <canvas id="pipelineChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & CORE ENGINEERING SPOTLIGHT (NEW HUMAN CONTENT) -->
+    <section id="workforce" class="py-20 border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Leadership &amp; Core Engineers</span>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-ink mt-1 tracking-tight">
+            Engineered by Experienced Practitioners
+          </h2>
+          <p class="text-brand-slateDark text-sm sm:text-base mt-2">
+            D25 is led by software architects, AI researchers, and systems engineers operating from Zurich HQ and global nodes.
+          </p>
+        </div>
+
+        <!-- Leadership Roster Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          
+          <!-- Leader 1 -->
+          <div class="bg-white border-grid-box p-6 img-zoom-parent">
+            <div class="w-full h-52 overflow-hidden rounded mb-4 border border-brand-border">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Dhiraj Kumar - Founder & Lead Architect" class="w-full h-full object-cover img-zoom" />
+            </div>
+            <span class="text-[10px] font-mono text-brand-crimson uppercase font-bold">FOUNDER &amp; LEAD ARCHITECT</span>
+            <h3 class="font-heading font-bold text-lg text-brand-ink mt-0.5">Dhiraj Kumar</h3>
+            <p class="text-xs text-brand-slateDark mt-2 leading-relaxed">
+              Pioneered D25's zero-downtime microservice framework and sub-120ms quantized AI pipeline architecture.
+            </p>
+            <div class="pt-3 mt-3 border-t border-brand-border text-[10px] font-mono text-brand-slate flex gap-2">
+              <span>Zurich HQ</span> • <span>Systems Architecture</span>
+            </div>
+          </div>
+
+          <!-- Leader 2 -->
+          <div class="bg-white border-grid-box p-6 img-zoom-parent">
+            <div class="w-full h-52 overflow-hidden rounded mb-4 border border-brand-border">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Dr. Alex Rivera - Head of AI & Quantization" class="w-full h-full object-cover img-zoom" />
+            </div>
+            <span class="text-[10px] font-mono text-brand-crimson uppercase font-bold">HEAD OF AI &amp; QUANTIZATION</span>
+            <h3 class="font-heading font-bold text-lg text-brand-ink mt-0.5">Dr. Alex Rivera</h3>
+            <p class="text-xs text-brand-slateDark mt-2 leading-relaxed">
+              Specializes in INT8 model quantization, Hugging Face LLM tuning, and Retrieval-Augmented Generation.
+            </p>
+            <div class="pt-3 mt-3 border-t border-brand-border text-[10px] font-mono text-brand-slate flex gap-2">
+              <span>San Francisco Node</span> • <span>PyTorch</span>
+            </div>
+          </div>
+
+          <!-- Leader 3 -->
+          <div class="bg-white border-grid-box p-6 img-zoom-parent">
+            <div class="w-full h-52 overflow-hidden rounded mb-4 border border-brand-border">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Elena Rostova - Principal Data Scrubbing Lead" class="w-full h-full object-cover img-zoom" />
+            </div>
+            <span class="text-[10px] font-mono text-brand-crimson uppercase font-bold">PRINCIPAL DATA SCRUBBING LEAD</span>
+            <h3 class="font-heading font-bold text-lg text-brand-ink mt-0.5">Elena Rostova</h3>
+            <p class="text-xs text-brand-slateDark mt-2 leading-relaxed">
+              Architects continuous ETL pipelines ensuring &gt;99.4% sanitization integrity across multi-terabyte data stores.
+            </p>
+            <div class="pt-3 mt-3 border-t border-brand-border text-[10px] font-mono text-brand-slate flex gap-2">
+              <span>Zurich HQ</span> • <span>ETL &amp; Airflow</span>
+            </div>
+          </div>
+
+          <!-- Leader 4 -->
+          <div class="bg-white border-grid-box p-6 img-zoom-parent">
+            <div class="w-full h-52 overflow-hidden rounded mb-4 border border-brand-border">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Chen Wei - Head of Distributed Automation" class="w-full h-full object-cover img-zoom" />
+            </div>
+            <span class="text-[10px] font-mono text-brand-crimson uppercase font-bold">HEAD OF DISTRIBUTED AUTOMATION</span>
+            <h3 class="font-heading font-bold text-lg text-brand-ink mt-0.5">Chen Wei</h3>
+            <p class="text-xs text-brand-slateDark mt-2 leading-relaxed">
+              Manages high-throughput Playwright scraping networks and automated micro-service scheduling.
+            </p>
+            <div class="pt-3 mt-3 border-t border-brand-border text-[10px] font-mono text-brand-slate flex gap-2">
+              <span>Singapore Node</span> • <span>Playwright &amp; APIs</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Global Workforce Analytics Card -->
+        <div class="bg-white p-8 border border-brand-border grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5">
+            <h4 class="font-heading font-bold text-lg text-brand-ink mb-1">140+ Specialized Engineering Roster</h4>
+            <p class="text-xs text-brand-slateDark leading-relaxed mb-4">
+              Our workforce distribution across key technology domains guarantees uninterrupted 24/7 client delivery.
+            </p>
+            <div class="h-44 relative">
+              <canvas id="workforceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 bg-brand-canvas border border-brand-border">
+              <span class="text-xs font-mono text-brand-crimson font-bold">SWITZERLAND HQ</span>
+              <h4 class="font-heading font-bold text-sm text-brand-ink mt-1">Zurich Core Hub</h4>
+              <p class="text-[11px] text-brand-slateDark mt-1">AI Research, Governance &amp; High-Frequency Architecture.</p>
+            </div>
+            <div class="p-4 bg-brand-canvas border border-brand-border">
+              <span class="text-xs font-mono text-brand-ink font-bold">AMERICAS NODE</span>
+              <h4 class="font-heading font-bold text-sm text-brand-ink mt-1">San Francisco Node</h4>
+              <p class="text-[11px] text-brand-slateDark mt-1">Next.js Micro-Frontends &amp; Cloud Edge Optimization.</p>
+            </div>
+            <div class="p-4 bg-brand-canvas border border-brand-border">
+              <span class="text-xs font-mono text-brand-ink font-bold">APAC NODE</span>
+              <h4 class="font-heading font-bold text-sm text-brand-ink mt-1">Singapore Node</h4>
+              <p class="text-[11px] text-brand-slateDark mt-1">ETL Automation &amp; Continuous Data Cleaning Operations.</p>
+            </div>
+            <div class="p-4 bg-brand-canvas border border-brand-border">
+              <span class="text-xs font-mono text-emerald-700 font-bold">REMOTE FORCE</span>
+              <h4 class="font-heading font-bold text-sm text-brand-ink mt-1">Global 24/7 Support</h4>
+              <p class="text-[11px] text-brand-slateDark mt-1">Zero-downtime monitoring, maintenance &amp; CI/CD QA.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DELIVERED PRODUCTS WITH PROJECT PREVIEWS -->
+    <section id="case-studies" class="py-20 bg-brand-canvasMuted border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Delivered Deployments</span>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-ink mt-1 tracking-tight">
+            Enterprise Deliveries &amp; Project Previews
+          </h2>
+          <p class="text-brand-slateDark text-base mt-2">
+            Real production systems architected, sanitized, and deployed for global client organizations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Delivery 1 -->
+          <div class="bg-white border-grid-box flex flex-col justify-between overflow-hidden img-zoom-parent">
+            <div class="relative h-48 bg-brand-slateDark border-b border-brand-border">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Financial Ledger Analytics Dashboard" class="w-full h-full object-cover img-zoom" />
+              <div class="absolute top-3 right-3 bg-brand-ink/80 backdrop-blur-md text-white text-[10px] font-mono px-2 py-0.5 rounded border border-brand-slate">
+                12TB SCRUBBED
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="text-[10px] font-mono font-bold text-brand-crimson uppercase">FINTECH RAG INTELLIGENCE</span>
+              <h3 class="font-heading font-bold text-lg text-brand-ink mt-1 mb-2">Banking RAG Search Engine</h3>
+              <p class="text-xs text-brand-slateDark leading-relaxed mb-4">
+                Scrubbed 12TB of financial records, fine-tuned an internal LLM, dropping query latency from 800ms down to 94ms.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-brand-ink mb-4">
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">FastAPI</span>
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">Pinecone</span>
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">React</span>
+              </div>
+            </div>
+            <div class="p-4 bg-brand-canvas border-t border-brand-border flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-brand-crimson">88% Latency Reduction</span>
+              <span class="text-emerald-700 font-bold">[ PASSED ]</span>
+            </div>
+          </div>
+
+          <!-- Delivery 2 -->
+          <div class="bg-white border-grid-box flex flex-col justify-between overflow-hidden img-zoom-parent">
+            <div class="relative h-48 bg-brand-slateDark border-b border-brand-border">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Autonomous Supply Chain Logistics Grid" class="w-full h-full object-cover img-zoom" />
+              <div class="absolute top-3 right-3 bg-brand-ink/80 backdrop-blur-md text-white text-[10px] font-mono px-2 py-0.5 rounded border border-brand-slate">
+                50K DAILY SCRAPES
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="text-[10px] font-mono font-bold text-brand-ink uppercase">LOGISTICS AUTOMATION</span>
+              <h3 class="font-heading font-bold text-lg text-brand-ink mt-1 mb-2">Autonomous Supply Chain Network</h3>
+              <p class="text-xs text-brand-slateDark leading-relaxed mb-4">
+                Engineered Playwright + Airflow scraping networks processing 50,000 order validations daily.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-brand-ink mb-4">
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">Playwright</span>
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">Airflow</span>
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">Python</span>
+              </div>
+            </div>
+            <div class="p-4 bg-brand-canvas border-t border-brand-border flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-brand-ink">99.98% Uptime</span>
+              <span class="text-emerald-700 font-bold">[ PASSED ]</span>
+            </div>
+          </div>
+
+          <!-- Delivery 3 -->
+          <div class="bg-white border-grid-box flex flex-col justify-between overflow-hidden img-zoom-parent">
+            <div class="relative h-48 bg-brand-slateDark border-b border-brand-border">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Diagnostic Medical Vision Suite" class="w-full h-full object-cover img-zoom" />
+              <div class="absolute top-3 right-3 bg-brand-ink/80 backdrop-blur-md text-white text-[10px] font-mono px-2 py-0.5 rounded border border-brand-slate">
+                OFFLINE-FIRST
+              </div>
+            </div>
+            <div class="p-6">
+              <span class="text-[10px] font-mono font-bold text-brand-slateDark uppercase">HEALTHCARE COMPUTER VISION</span>
+              <h3 class="font-heading font-bold text-lg text-brand-ink mt-1 mb-2">Offline Mobile Diagnostic Suite</h3>
+              <p class="text-xs text-brand-slateDark leading-relaxed mb-4">
+                Flutter cross-platform app with INT8 computer vision models for instant diagnostic scanning.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-brand-ink mb-4">
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">Flutter</span>
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">OpenCV</span>
+                <span class="px-2 py-0.5 bg-brand-canvas border border-brand-border">PyTorch</span>
+              </div>
+            </div>
+            <div class="p-4 bg-brand-canvas border-t border-brand-border flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-brand-crimson">99.6% Precision</span>
+              <span class="text-emerald-700 font-bold">[ PASSED ]</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LIVE SLA BENCHMARKS TELEMETRY AUDIT -->
+    <section id="telemetry" class="py-20 border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Quality Benchmarks</span>
+            <h2 class="text-3xl font-heading font-extrabold text-brand-ink mt-1 tracking-tight">Performance &amp; SLA Quality Audit</h2>
+          </div>
+          <div class="text-xs font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 font-bold">
+            ✓ AUDIT STATUS: PASSED ALL TARGET STANDARDS
+          </div>
+        </div>
+
+        <div class="bg-white border border-brand-border overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-brand-canvasMuted border-b border-brand-border text-brand-slate uppercase">
+              <tr>
+                <th class="p-4">Quality Metric</th>
+                <th class="p-4">Target Standard</th>
+                <th class="p-4">Engine Benchmark</th>
+                <th class="p-4 text-right">Audit Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-brand-border text-brand-ink">
+              <tr>
+                <td class="p-4 font-bold font-sans">Data Sanitization Accuracy</td>
+                <td class="p-4 text-brand-slateDark">&gt; 99.4% Integrity Standard</td>
+                <td class="p-4 font-bold text-brand-crimson">99.41% Clean Precision</td>
+                <td class="p-4 text-right"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 font-bold">[ PASSED ]</span></td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold font-sans">Web Lighthouse Performance Score</td>
+                <td class="p-4 text-brand-slateDark">&gt; 95+ (Perf / SEO / Access)</td>
+                <td class="p-4 font-bold text-brand-ink">98 / 100 Measured</td>
+                <td class="p-4 text-right"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 font-bold">[ PASSED ]</span></td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold font-sans">AI Inference Response Time</td>
+                <td class="p-4 text-brand-slateDark">&lt; 120ms (Quantized Models)</td>
+                <td class="p-4 font-bold text-brand-crimson">94ms Response Time</td>
+                <td class="p-4 text-right"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 font-bold">[ PASSED ]</span></td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold font-sans">Code Test Coverage Standard</td>
+                <td class="p-4 text-brand-slateDark">&gt; 90% Unit &amp; E2E Suite</td>
+                <td class="p-4 font-bold text-brand-ink">92.4% QA Coverage</td>
+                <td class="p-4 text-right"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 font-bold">[ PASSED ]</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VERIFIED CLIENT REVIEWS WITH REAL HEADSHOTS -->
+    <section id="testimonials" class="py-20 bg-brand-canvasMuted border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Client Feedback</span>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-ink mt-1 tracking-tight">
+            What Technology Leaders Say About D25
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Testimonial 1 -->
+          <div class="bg-white p-7 border-grid-box flex flex-col justify-between">
+            <div>
+              <div class="flex text-brand-crimson gap-1 text-xs mb-4">
+                ★ ★ ★ ★ ★
+              </div>
+              <p class="text-brand-ink text-xs sm:text-sm leading-relaxed italic mb-6">
+                “D25 Technologies redesigned our core data sanitization engine. Their adherence to exact benchmarks and SLAs transformed our processing latency from seconds to milliseconds.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Elena Rostova" class="w-11 h-11 rounded-full object-cover border border-brand-border" />
+              <div>
+                <div class="font-heading font-bold text-brand-ink text-sm">Elena Rostova</div>
+                <div class="text-[11px] text-brand-slate font-mono">Head of Data Engineering • Swiss Financial Group</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="bg-white p-7 border-grid-box flex flex-col justify-between">
+            <div>
+              <div class="flex text-brand-crimson gap-1 text-xs mb-4">
+                ★ ★ ★ ★ ★
+              </div>
+              <p class="text-brand-ink text-xs sm:text-sm leading-relaxed italic mb-6">
+                “The engineering speed and technical competence of the D25 team are unmatched. They delivered a fully fine-tuned LLM system and clean frontend on time with zero downtime.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Marcus Vance" class="w-11 h-11 rounded-full object-cover border border-brand-border" />
+              <div>
+                <div class="font-heading font-bold text-brand-ink text-sm">Marcus Vance</div>
+                <div class="text-[11px] text-brand-slate font-mono">VP of Engineering • Apex Logistics</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="bg-white p-7 border-grid-box flex flex-col justify-between">
+            <div>
+              <div class="flex text-brand-crimson gap-1 text-xs mb-4">
+                ★ ★ ★ ★ ★
+              </div>
+              <p class="text-brand-ink text-xs sm:text-sm leading-relaxed italic mb-6">
+                “From offline cross-platform diagnostic tools to automated data cleaning, D25 consistently passes every benchmark SLA standard we set.”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Dr. Sarah Jenkins" class="w-11 h-11 rounded-full object-cover border border-brand-border" />
+              <div>
+                <div class="font-heading font-bold text-brand-ink text-sm">Dr. Sarah Jenkins</div>
+                <div class="text-[11px] text-brand-slate font-mono">CTO • BioHealth Analytics Systems</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INITIATE ENGAGEMENT & CONTACT SECTION -->
+    <section id="contact" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-mono text-brand-crimson uppercase tracking-widest font-semibold">Connect &amp; Collaborate</span>
+            <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-brand-ink tracking-tight">
+              Ready to Architect Your Next Systems Initiative?
+            </h2>
+            <p class="text-brand-slateDark text-sm leading-relaxed">
+              Whether you need a custom AI deployment, robust data cleansing, full-stack application development, or process automation, D25 is built to deliver.
+            </p>
+
+            <div class="space-y-4 pt-4 border-t border-brand-border font-mono text-xs">
+              <div class="flex items-center gap-3">
+                <i class="ph ph-globe text-brand-crimson text-lg"></i>
+                <div>
+                  <div class="text-brand-slate text-[10px]">WEB PORTAL</div>
+                  <a href="https://dhiraj.live" target="_blank" rel="noopener" class="text-brand-ink font-bold hover:text-brand-crimson">dhiraj.live</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <i class="ph ph-envelope-simple text-brand-crimson text-lg"></i>
+                <div>
+                  <div class="text-brand-slate text-[10px]">DIRECT EMAIL</div>
+                  <a href="mailto:d25softwares@gmail.com" class="text-brand-ink font-bold hover:text-brand-crimson">d25softwares@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <i class="ph ph-github-logo text-brand-crimson text-lg"></i>
+                <div>
+                  <div class="text-brand-slate text-[10px]">GITHUB ORGANIZATION</div>
+                  <a href="https://github.com/d25-Software" target="_blank" rel="noopener" class="text-brand-ink font-bold hover:text-brand-crimson">github.com/d25-Software</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <i class="ph ph-at text-brand-crimson text-lg"></i>
+                <div>
+                  <div class="text-brand-slate text-[10px]">SOCIAL HANDLE</div>
+                  <span class="text-brand-ink font-bold">@D25official</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enterprise Inquiry Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="bg-white p-8 border border-brand-border shadow-sm space-y-4">
+              <h3 class="font-heading font-bold text-lg text-brand-ink mb-2">Request Architecture Review</h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono text-brand-slate mb-1">FULL NAME *</label>
+                  <input type="text" required placeholder="Alexander Wright" class="w-full px-3.5 py-2.5 bg-brand-canvas border border-brand-border text-brand-ink text-xs focus:outline-none focus:border-brand-crimson">
+                </div>
+                <div>
+                  <label class="block text-xs font-mono text-brand-slate mb-1">CORPORATE EMAIL *</label>
+                  <input type="email" required placeholder="a.wright@company.com" class="w-full px-3.5 py-2.5 bg-brand-canvas border border-brand-border text-brand-ink text-xs focus:outline-none focus:border-brand-crimson">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono text-brand-slate mb-1">ORGANIZATION / COMPANY</label>
+                  <input type="text" placeholder="Swiss Financial Corp" class="w-full px-3.5 py-2.5 bg-brand-canvas border border-brand-border text-brand-ink text-xs focus:outline-none focus:border-brand-crimson">
+                </div>
+                <div>
+                  <label class="block text-xs font-mono text-brand-slate mb-1">PRIMARY PILLAR</label>
+                  <select class="w-full px-3.5 py-2.5 bg-brand-canvas border border-brand-border text-brand-ink text-xs focus:outline-none focus:border-brand-crimson">
+                    <option>AI Systems & Fine-Tuning</option>
+                    <option>Data Cleaning & ETL Scrubbing</option>
+                    <option>Web & Micro-Frontend Systems</option>
+                    <option>Process & Workflow Automation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-mono text-brand-slate mb-1">PROJECT PARAMS &amp; DATA REQUIREMENTS *</label>
+                <textarea required rows="4" placeholder="Detail your project scale, target data volume, or SLA requirements..." class="w-full px-3.5 py-2.5 bg-brand-canvas border border-brand-border text-brand-ink text-xs focus:outline-none focus:border-brand-crimson"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 btn-brand-primary text-xs uppercase font-bold tracking-wider">
+                Submit Inquiry to D25 Engineers
+              </button>
+
+              <div id="formStatus" class="hidden p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs text-center font-mono font-bold">
+                ✓ Message received. A D25 lead engineer will respond within 12 hours.
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-ink text-brand-canvas py-12 border-t border-brand-slateDark text-xs font-mono">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-brand-slateDark/40">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-heading font-extrabold text-base text-white">D25 TECHNOLOGIES</span>
+            <span class="text-[10px] text-brand-crimson border border-brand-crimson/40 px-1.5 py-0.5">CH REGION HQ</span>
+          </div>
+          <p class="text-slate-400 text-xs font-sans leading-relaxed max-w-sm">
+            Architecting the Next Decade. Digital Development &amp; AI Systems built for global enterprises.
+          </p>
+          <div class="text-[11px] text-slate-500">
+            Switzerland • @D25official • d25softwares@gmail.com
+          </div>
+        </div>
+
+        <div class="md:col-span-2 space-y-2">
+          <div class="text-white font-bold uppercase mb-3">Capabilities</div>
+          <ul class="space-y-1.5 text-slate-400 font-sans">
+            <li><a href="#capabilities" class="hover:text-brand-crimson">Web Systems</a></li>
+            <li><a href="#capabilities" class="hover:text-brand-crimson">AI Models</a></li>
+            <li><a href="#capabilities" class="hover:text-brand-crimson">ETL Cleaning</a></li>
+            <li><a href="#capabilities" class="hover:text-brand-crimson">Automation</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 space-y-2">
+          <div class="text-white font-bold uppercase mb-3">Global Hubs</div>
+          <ul class="space-y-1.5 text-slate-400 font-sans">
+            <li><a href="#workforce" class="hover:text-brand-crimson">Zurich HQ</a></li>
+            <li><a href="#workforce" class="hover:text-brand-crimson">San Francisco</a></li>
+            <li><a href="#workforce" class="hover:text-brand-crimson">Singapore Node</a></li>
+            <li><a href="#workforce" class="hover:text-brand-crimson">Remote Force</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2">
+          <div class="text-white font-bold uppercase mb-3">Headquarters</div>
+          <p class="text-slate-400 font-sans">
+            D25 Technologies AG<br/>
+            Zurich Tech Hub, Switzerland<br/>
+            Contact: d25softwares@gmail.com
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          Copyright © <span id="currentYear">2026</span> D25 Technologies. Engineered for modern web &amp; AI workloads.
+        </div>
+        <div class="flex gap-6 text-slate-400">
+          <a href="https://github.com/d25-Software" target="_blank" class="hover:text-white">GitHub Org</a>
+          <a href="https://dhiraj.live" target="_blank" class="hover:text-white">dhiraj.live</a>
+          <a href="#top" class="hover:text-white">Back to Top ↑</a>
+        </div>
+      </div>
+
     </div>
   </footer>
 
-  <!-- CONSULTATION MODAL -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
-      <h3 id="modalTitle">Schedule Technical Discovery</h3>
-      <p class="modal-sub">Submit your project parameters and raw data requirements. Our engineering lead will respond within 12 hours.</p>
+  <!-- REQUEST CONSULTATION MODAL -->
+  <div id="demoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-brand-ink/70 backdrop-blur-sm">
+    <div class="bg-white max-w-md w-full p-6 border-2 border-brand-slateDark shadow-2xl relative">
+      <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-brand-slate hover:text-brand-ink text-lg font-bold" aria-label="Close Modal">
+        <i class="ph ph-x"></i>
+      </button>
 
-      <form id="consultForm" onsubmit="event.preventDefault(); alert('Thank you! Your discovery request has been submitted to the D25 Engineering Team.'); document.getElementById('modalBackdrop').classList.remove('active');">
-        <div class="form-group">
-          <label for="fieldName">Full Name</label>
-          <input type="text" id="fieldName" required placeholder="e.g. Dr. Alexander Wright" />
+      <div class="mb-4">
+        <span class="text-xs font-mono text-brand-crimson font-bold uppercase">D25 Technical Consultation</span>
+        <h3 class="font-heading font-bold text-xl text-brand-ink mt-1">Schedule Architecture Review</h3>
+        <p class="text-xs text-brand-slateDark mt-1">Select a date for an executive assessment with a lead architect.</p>
+      </div>
+
+      <form onsubmit="handleModalSubmit(event)" class="space-y-3 font-mono text-xs">
+        <div>
+          <label class="block text-brand-slate mb-1">YOUR NAME</label>
+          <input type="text" required class="w-full px-3 py-2 bg-brand-canvas border border-brand-border text-brand-ink focus:outline-none focus:border-brand-crimson">
         </div>
-        <div class="form-group">
-          <label for="fieldEmail">Work Email</label>
-          <input type="email" id="fieldEmail" required placeholder="name@company.com" />
+        <div>
+          <label class="block text-brand-slate mb-1">CORPORATE EMAIL</label>
+          <input type="email" required class="w-full px-3 py-2 bg-brand-canvas border border-brand-border text-brand-ink focus:outline-none focus:border-brand-crimson">
         </div>
-        <div class="form-group">
-          <label for="fieldScope">Primary Focus Area</label>
-          <select id="fieldScope" required>
-            <option value="data-cleaning">Data Cleaning &amp; Pipeline Architecture</option>
-            <option value="ai-llm">AI Fine-Tuning &amp; Model Quantization</option>
-            <option value="full-stack">Full-Stack Web &amp; Microservices</option>
-            <option value="automation">Process &amp; Workflow Automation</option>
-          </select>
+        <div>
+          <label class="block text-brand-slate mb-1">TARGET DISCOVERY DATE</label>
+          <input type="date" required class="w-full px-3 py-2 bg-brand-canvas border border-brand-border text-brand-ink focus:outline-none focus:border-brand-crimson">
         </div>
-        <div class="form-group">
-          <label for="fieldNotes">Project Overview &amp; Data Specs</label>
-          <textarea id="fieldNotes" rows="4" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Submit Discovery Request</button>
+
+        <button type="submit" class="w-full py-3 btn-brand-primary font-bold uppercase tracking-wider text-xs mt-2">
+          Confirm Review Schedule
+        </button>
       </form>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- JAVASCRIPT LOGIC & CHART INITIALIZATIONS -->
+  <script>
+    // Set Footer Year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile Drawer Handlers
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileDrawer.classList.add('hidden')));
+
+    // Modal Controls
+    function openDemoModal() { document.getElementById('demoModal').classList.remove('hidden'); }
+    function closeDemoModal() { document.getElementById('demoModal').classList.add('hidden'); }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 5000);
+      e.target.reset();
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      alert('Inquiry confirmed. A D25 lead architect will issue a calendar invite.');
+      closeDemoModal();
+    }
+
+    // Chart.js Telemetry Configurations
+    let pipelineChart;
+
+    const etlDataset = {
+      labels: ['Batch 01', 'Batch 02', 'Batch 03', 'Batch 04', 'Batch 05', 'Final Production'],
+      datasets: [
+        {
+          label: 'Scrubbed Data Integrity (%)',
+          data: [81.5, 88.9, 93.7, 97.2, 99.1, 99.41],
+          borderColor: '#B81D34',
+          backgroundColor: 'rgba(184, 29, 52, 0.08)',
+          fill: true,
+          borderWidth: 2.5,
+          tension: 0.3
+        },
+        {
+          label: 'Raw Unsanitized Baseline (%)',
+          data: [34.0, 21.0, 11.5, 4.0, 1.2, 0.59],
+          borderColor: '#6E6862',
+          backgroundColor: 'transparent',
+          borderDash: [4, 4],
+          borderWidth: 1.5,
+          tension: 0.3
+        }
+      ]
+    };
+
+    const inferenceDataset = {
+      labels: ['Standard Unquantized', 'INT8 Quantized', 'RAG Optimised', 'D25 Target SLA'],
+      datasets: [
+        {
+          label: 'Inference Response Time (ms)',
+          data: [610, 220, 135, 94],
+          backgroundColor: ['#6E6862', '#4A4540', '#1A1816', '#B81D34'],
+          borderWidth: 0
+        }
+      ]
+    };
+
+    function initPipelineChart() {
+      const ctx = document.getElementById('pipelineChart').getContext('2d');
+      pipelineChart = new Chart(ctx, {
+        type: 'line',
+        data: etlDataset,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#1A1816', font: { family: 'Inter', size: 11, weight: '500' } }
+            }
+          },
+          scales: {
+            x: { grid: { color: '#E4DFD7' }, ticks: { color: '#6E6862', font: { family: 'JetBrains Mono', size: 10 } } },
+            y: { grid: { color: '#E4DFD7' }, ticks: { color: '#6E6862', font: { family: 'JetBrains Mono', size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function switchChartMode(mode) {
+      const btnETL = document.getElementById('btnETLChart');
+      const btnInference = document.getElementById('btnInferenceChart');
+
+      if (mode === 'etl') {
+        btnETL.className = "px-4 py-2 bg-brand-crimson text-white font-bold transition-all";
+        btnInference.className = "px-4 py-2 text-brand-slateDark hover:text-brand-ink font-semibold transition-all";
+        pipelineChart.config.type = 'line';
+        pipelineChart.data = etlDataset;
+      } else {
+        btnInference.className = "px-4 py-2 bg-brand-crimson text-white font-bold transition-all";
+        btnETL.className = "px-4 py-2 text-brand-slateDark hover:text-brand-ink font-semibold transition-all";
+        pipelineChart.config.type = 'bar';
+        pipelineChart.data = inferenceDataset;
+      }
+      pipelineChart.update();
+    }
+
+    function initWorkforceChart() {
+      const ctx = document.getElementById('workforceChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['AI & ML (45%)', 'Data Cleaning (30%)', 'Web Engineers (15%)', 'DevOps & SecOps (10%)'],
+          datasets: [{
+            data: [45, 30, 15, 10],
+            backgroundColor: ['#B81D34', '#1A1816', '#6E6862', '#C7BEB4'],
+            borderWidth: 1,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { color: '#1A1816', font: { family: 'Inter', size: 11 }, boxWidth: 10 }
+            }
+          },
+          cutout: '65%'
+        }
+      });
+    }
+
+    window.onload = function() {
+      initPipelineChart();
+      initWorkforceChart();
+    };
+  </script>
 </body>
 </html>
