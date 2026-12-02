@@ -5,6 +5,56 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // Animate benchmark values when they enter the viewport.
+  const countUpElements = document.querySelectorAll('.count-up');
+  const animateCount = (element) => {
+    const target = Number(element.dataset.count);
+    const decimals = Number(element.dataset.decimals || 0);
+
+    if (!Number.isFinite(target)) {
+      console.error('Invalid count-up target:', element);
+      return;
+    }
+
+    const duration = 1400;
+    const startTime = performance.now();
+
+    const updateCount = (currentTime) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      element.textContent = (target * easedProgress).toFixed(decimals);
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCount);
+      }
+    };
+
+    requestAnimationFrame(updateCount);
+  };
+
+  if (countUpElements.length > 0) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      countUpElements.forEach((element) => {
+        const target = Number(element.dataset.count);
+        const decimals = Number(element.dataset.decimals || 0);
+        element.textContent = target.toFixed(decimals);
+      });
+    } else {
+      const countObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      countUpElements.forEach((element) => countObserver.observe(element));
+    }
+  }
+
   // Navigation Menu Toggle
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
@@ -112,18 +162,18 @@ document.addEventListener('DOMContentLoaded', () => {
             position: 'top',
             labels: {
               font: { family: 'Space Grotesk', size: 12 },
-              color: '#1A1816'
+              color: '#F4F5F7'
             }
           }
         },
         scales: {
           x: {
-            grid: { color: '#E4DFD7' },
-            ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+            grid: { color: 'rgba(255, 255, 255, 0.12)' },
+            ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#D5DAE3' }
           },
           y: {
-            grid: { color: '#E4DFD7' },
-            ticks: { font: { family: 'JetBrains Mono', size: 11 } }
+            grid: { color: 'rgba(255, 255, 255, 0.12)' },
+            ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#D5DAE3' }
           }
         }
       }
