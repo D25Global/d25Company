@@ -1809,14 +1809,71 @@ h1, h2, h3, h4 {
 .stack-lines {
   position: absolute;
   inset: 0;
+  z-index: 0;
   background: repeating-conic-gradient(from 0deg at 50% 53%, rgba(125, 113, 99, 0.22) 0deg, rgba(125, 113, 99, 0.22) 0.12deg, transparent 0.3deg, transparent 8deg);
   mask-image: radial-gradient(ellipse at 50% 53%, #000 0%, transparent 73%);
+}
+
+.stack-orbit {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  z-index: 0;
+  border: 1px dashed rgba(102, 88, 72, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.stack-orbit--outer {
+  width: 78%;
+  height: 80%;
+  animation: stack-orbit-spin 46s linear infinite;
+}
+
+.stack-orbit--inner {
+  width: 54%;
+  height: 58%;
+  border-color: rgba(102, 88, 72, 0.13);
+  animation: stack-orbit-spin 34s linear infinite reverse;
+}
+
+.stack-connections {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.stack-connections line {
+  stroke: rgba(53, 91, 137, 0.76);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 30;
+  filter: drop-shadow(0 0 2px rgba(53, 91, 137, 0.35));
+  animation: stack-signal-flow 3.2s linear infinite;
+}
+
+.stack-connections line:nth-child(4n + 2) {
+  animation-delay: -0.8s;
+}
+
+.stack-connections line:nth-child(4n + 3) {
+  animation-delay: -1.6s;
+}
+
+.stack-connections line:nth-child(4n) {
+  animation-delay: -2.4s;
 }
 
 .stack-center {
   position: absolute;
   left: 50%;
   top: 53%;
+  z-index: 3;
   width: 116px;
   height: 116px;
   display: flex;
@@ -1829,6 +1886,17 @@ h1, h2, h3, h4 {
   color: #25272b;
   box-shadow: 0 12px 36px rgba(66, 55, 42, 0.2);
   transform: translate(-50%, -50%);
+}
+
+.stack-center::after {
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(53, 91, 137, 0.5);
+  border-left-color: rgba(53, 91, 137, 0.95);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  animation: stack-ring-spin 12s linear infinite;
 }
 
 .stack-logo {
@@ -1846,10 +1914,13 @@ h1, h2, h3, h4 {
 
 .stack-node {
   position: absolute;
-  display: grid;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   min-width: 76px;
   min-height: 42px;
-  place-items: center;
   padding: 8px 12px;
   border: 1px solid rgba(36, 40, 46, 0.1);
   border-radius: 11px;
@@ -1858,6 +1929,16 @@ h1, h2, h3, h4 {
   font-size: 0.78rem;
   font-weight: 600;
   box-shadow: 0 8px 20px rgba(62, 53, 44, 0.09);
+  white-space: nowrap;
+  animation: stack-node-float 5.2s ease-in-out infinite;
+}
+
+.stack-node-logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  object-fit: contain;
 }
 
 .stack-node-1 { left: 14%; top: 21%; }
@@ -1868,10 +1949,31 @@ h1, h2, h3, h4 {
 .stack-node-6 { right: 20%; bottom: 18%; }
 .stack-node-7 { left: 24%; bottom: 17%; }
 .stack-node-8 { left: 8%; top: 62%; }
+.stack-node-9 { left: 4%; top: 40%; }
+.stack-node-10 { left: 12%; bottom: 6%; }
+.stack-node-11 { left: 42%; bottom: 8%; }
+.stack-node-12 { right: 7%; top: 46%; }
+.stack-node-13 { right: 8%; top: 65%; }
+.stack-node-14 { right: 36%; bottom: 7%; }
+.stack-node-15 { left: 49%; top: 6%; }
+.stack-node-16 { right: 22%; top: 11%; }
+
+.stack-node:nth-of-type(4n + 1) {
+  animation-delay: -1.3s;
+}
+
+.stack-node:nth-of-type(4n + 2) {
+  animation-delay: -2.6s;
+}
+
+.stack-node:nth-of-type(4n + 3) {
+  animation-delay: -3.9s;
+}
 
 .stack-caption {
   position: absolute;
   left: 50%;
+  z-index: 3;
   bottom: 18px;
   width: max-content;
   max-width: calc(100% - 32px);
@@ -1879,6 +1981,35 @@ h1, h2, h3, h4 {
   font-size: 0.78rem;
   text-align: center;
   transform: translateX(-50%);
+}
+
+@keyframes stack-orbit-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes stack-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stack-signal-flow {
+  to {
+    stroke-dashoffset: -62;
+  }
+}
+
+@keyframes stack-node-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -3px;
+  }
 }
 
 #telemetry {
@@ -2525,24 +2656,63 @@ h1, h2, h3, h4 {
   }
 
   .stack-map {
-    min-height: 390px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-height: 0;
+    margin-top: 18px;
     border-radius: 16px;
+    padding: 16px 12px;
+  }
+
+  .stack-lines,
+  .stack-orbit,
+  .stack-connections {
+    display: none;
   }
 
   .stack-node {
-    min-width: 62px;
-    min-height: 38px;
-    padding: 7px 8px;
-    font-size: 0.64rem;
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    gap: 4px;
+    padding: 6px 5px;
+    font-size: 0.62rem;
+  }
+
+  .stack-node-logo {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
   }
 
   .stack-center {
+    position: relative;
+    top: auto;
+    left: auto;
     width: 88px;
     height: 88px;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 4px 0 8px;
+    transform: none;
   }
 
   .stack-caption {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    max-width: none;
+    grid-column: 1 / -1;
+    margin: 10px 0 2px;
     font-size: 0.67rem;
+    transform: none;
   }
 
   .chart-wrapper-box {
@@ -2618,6 +2788,14 @@ h1, h2, h3, h4 {
 @media (max-width: 420px) {
   .container {
     width: calc(100% - 30px);
+  }
+
+  .stack-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stack-node {
+    font-size: 0.72rem;
   }
 
   .hero-title {
