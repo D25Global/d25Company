@@ -92,7 +92,7 @@ test('reports unavailable delivery instead of returning success when SMTP is not
 test('emails a valid job application and resume to the careers inbox', async () => {
   sentMessages.length = 0;
   const form = new FormData();
-  form.set('name', 'Jordan Example');
+  form.set('name', 'Jordan & Example');
   form.set('email', 'jordan@example.com');
   form.set('phone', '+49 123 456');
   form.set('location', 'Munich, CET');
@@ -112,12 +112,23 @@ test('emails a valid job application and resume to the careers inbox', async () 
   });
 
   assert.equal(response.status, 200);
-  assert.equal(sentMessages.length, 1);
-  assert.equal(sentMessages[0].to, 'career@d25.live');
-  assert.equal(sentMessages[0].replyTo, 'jordan@example.com');
-  assert.match(sentMessages[0].subject, /Jordan Example/);
-  assert.match(sentMessages[0].text, /Consider for future openings: Yes/);
-  assert.equal(sentMessages[0].attachments[0].filename, 'jordan-resume.pdf');
+  assert.equal(sentMessages.length, 2);
+
+  const careersNotification = sentMessages[0];
+  assert.equal(careersNotification.to, 'career@d25.live');
+  assert.equal(careersNotification.replyTo, 'jordan@example.com');
+  assert.match(careersNotification.text, /Consider for future openings: Yes/);
+  assert.equal(careersNotification.attachments[0].filename, 'jordan-resume.pdf');
+
+  const applicantConfirmation = sentMessages[1];
+  assert.equal(applicantConfirmation.to, 'jordan@example.com');
+  assert.equal(applicantConfirmation.from.address, 'career@d25.live');
+  assert.equal(applicantConfirmation.replyTo, 'career@d25.live');
+  assert.match(applicantConfirmation.subject, /Frontend Software Engineer/);
+  assert.match(applicantConfirmation.html, /Hello Jordan &amp; Example/);
+  assert.match(applicantConfirmation.html, /https:\/\/www\.d25\.live/);
+  assert.doesNotMatch(applicantConfirmation.html, /ABB|ServiceNow/);
+  assert.equal(applicantConfirmation.attachments, undefined);
 });
 
 test('rejects a job application without the required accuracy confirmation', async () => {

@@ -34,6 +34,14 @@ const resumeTypes = {
   '.pdf': 'application/pdf',
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 };
+const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+const careersLinks = [
+  { label: 'career@d25.live', href: 'mailto:career@d25.live' },
+  { label: 'www.d25.live', href: 'https://www.d25.live/' },
+  { label: 'GitHub', href: 'https://github.com/orgs/D25Global' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/d25global' },
+  { label: 'X', href: 'https://x.com/D25official' }
+];
 
 function isValidWebUrl(value) {
   if (!value) return true;
@@ -44,6 +52,79 @@ function isValidWebUrl(value) {
   } catch {
     return false;
   }
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+function createApplicationConfirmation(name, role, email) {
+  const safeName = escapeHtml(name);
+  const safeRole = escapeHtml(role);
+  const htmlLinks = careersLinks.map(({ label, href }) =>
+    `<a href="${href}" style="color:#147d72;text-decoration:none;">${label}</a>`
+  ).join(' &nbsp;·&nbsp; ');
+  const textLinks = careersLinks.map(({ label, href }) => `${label}: ${href}`).join('\n');
+  const text = [
+    `Hello ${name},`,
+    '',
+    `Thank you for applying to D25 Global for the ${role} position.`,
+    'We have received your application. Our careers team will review it and contact you if there is an update or a next step.',
+    '',
+    'We appreciate your interest in D25 Global.',
+    '',
+    'Regards,',
+    'D25 Careers Team',
+    '',
+    textLinks
+  ].join('\n');
+  const html = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:0;background:#f3f6f5;font-family:Arial,Helvetica,sans-serif;color:#202522;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f6f5;padding:32px 12px;">
+      <tr><td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">
+          <tr>
+            <td style="padding:24px 32px;background:#147d72;color:#ffffff;">
+              <span style="font-size:24px;font-weight:700;letter-spacing:2px;">D25</span>
+              <span style="margin-left:8px;font-size:12px;letter-spacing:2px;">GLOBAL · CAREERS</span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:36px 32px 28px;font-size:16px;line-height:1.65;">
+              <p style="margin:0 0 18px;">Hello ${safeName},</p>
+              <h1 style="margin:0 0 20px;font-size:24px;line-height:1.3;color:#202522;">We received your application</h1>
+              <p style="margin:0 0 16px;">Thank you for applying to D25 Global for the <strong>${safeRole}</strong> position.</p>
+              <p style="margin:0 0 16px;">Our careers team will review your application and contact you if there is an update or a next step.</p>
+              <p style="margin:0 0 24px;">We appreciate your interest in D25 Global.</p>
+              <p style="margin:0;">Regards,<br><strong>D25 Careers Team</strong></p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 24px;background:#f3f6f5;text-align:center;font-size:13px;line-height:2;">
+              ${htmlLinks}
+            </td>
+          </tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>`;
+
+  return {
+    from: { name: 'D25 Careers', address: 'career@d25.live' },
+    to: email,
+    replyTo: 'career@d25.live',
+    subject: `Application received: ${role}`,
+    text,
+    html
+  };
 }
 
 function createApp(mailer) {
@@ -68,7 +149,7 @@ function createApp(mailer) {
     const cleanName = typeof name === 'string' ? name.trim() : '';
     const cleanEmail = typeof email === 'string' ? email.trim() : '';
     const cleanNotes = typeof notes === 'string' ? notes.trim() : '';
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+    const validEmail = emailPattern.test(cleanEmail);
 
     if (
       !cleanName ||
@@ -145,7 +226,7 @@ function createApp(mailer) {
     const cleanLinkedin = typeof linkedin === 'string' ? linkedin.trim() : '';
     const cleanPortfolio = typeof portfolio === 'string' ? portfolio.trim() : '';
     const cleanCoverLetter = typeof coverLetter === 'string' ? coverLetter.trim() : '';
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+    const validEmail = emailPattern.test(cleanEmail);
     const resume = req.file;
 
     if (
@@ -219,11 +300,18 @@ function createApp(mailer) {
           contentType: resume.mimetype
         }]
       });
+    } catch (error) {
+      console.error('Failed to send job application email to D25 Careers:', error);
+      return res.status(502).json({ error: 'We could not deliver your application to the D25 careers team. Please try again later.' });
+    }
+
+    try {
+      await mailer.sendMail(createApplicationConfirmation(cleanName, applicationRoles[role], cleanEmail));
 
       return res.status(200).json({ message: 'Your application was sent to the D25 careers team. Thank you!' });
     } catch (error) {
-      console.error('Failed to send job application email:', error);
-      return res.status(502).json({ error: 'We could not deliver your application right now. Please try again later.' });
+      console.error('Application reached D25 Careers, but applicant confirmation email failed:', error);
+      return res.status(502).json({ error: 'Your application reached the D25 careers team, but we could not send your confirmation email. Please contact career@d25.live.' });
     }
   });
 

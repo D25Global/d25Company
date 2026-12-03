@@ -117,7 +117,7 @@ Install dependencies and configure SMTP using your email provider's SMTP setting
 npm install
 ```
 
-Copy `.env.example` to `.env` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASS`. The SMTP account should be authorized to send mail with the configured `MAIL_FROM` address. Discovery requests are emailed to `contact@d25.live`; job applications are emailed to `career@d25.live` with the resume attached. Application data is not stored in a separate database. Resumes are limited to PDF or DOCX files up to 5 MB and are processed in memory. SMTP credentials must be configured on the server and must never be added to client-side code.
+Copy `.env.example` to `.env` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASS`. The SMTP account must be authorized to send from `MAIL_FROM` and `career@d25.live` (verify the careers sender with your email provider). Discovery requests are emailed to `contact@d25.live`; job applications are emailed to `career@d25.live` with the resume attached, and applicants receive a personalized confirmation from `career@d25.live`. Application data is not stored in a separate database. Resumes are limited to PDF or DOCX files up to 5 MB and are processed in memory. SMTP credentials must be configured on the server and must never be added to client-side code.
 
 Start the site and API:
 
