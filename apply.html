@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply to D25 Global</title>
+  <meta name="description" content="Apply for a role with D25 Global.">
+  <link rel="icon" type="image/png" href="./assets/D25 Square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html#top" class="brand" aria-label="D25 Global Home">
+        <svg width="40" height="40" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+          <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
+          <path d="M 18 32 H 36 C 48 32 54 38 54 50 C 54 62 48 68 36 68 H 18 Z M 28 42 V 58 H 36 C 42 58 44 55 44 50 C 44 45 42 42 36 42 H 28 Z" fill="#6E6862"/>
+          <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">D25</span>
+          <span class="brand-sub">GLOBAL</span>
+        </span>
+      </a>
+      <nav class="nav-menu" id="navMenu" aria-label="Application navigation">
+        <a href="career.html">Back to Careers</a>
+        <a href="mailto:career@d25.live" class="btn btn-primary btn-sm">Contact Careers</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="eyebrow">CAREERS · APPLICATION</span>
+        <h1>Tell us a little about you.</h1>
+        <p>Share your experience and attach a resume. Your application will be emailed directly to the D25 careers team.</p>
+      </div>
+    </section>
+
+    <section class="page-content" aria-labelledby="applicationTitle">
+      <div class="container">
+        <div class="application-card">
+          <a class="application-back-link" href="career.html">← Back to open roles</a>
+          <h2 id="applicationTitle">Your application</h2>
+          <p class="application-note">Fields marked required must be completed. Applications and resumes are emailed to career@d25.live; they are not saved in a separate database. The future-opportunities option is optional.</p>
+
+          <form id="applicationForm" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="applicantName">Full name *</label>
+              <input type="text" id="applicantName" name="name" autocomplete="name" maxlength="120" required>
+            </div>
+
+            <div class="form-group">
+              <label for="applicantEmail">Email address *</label>
+              <input type="email" id="applicantEmail" name="email" autocomplete="email" maxlength="254" required>
+            </div>
+
+            <div class="form-group">
+              <label for="applicantPhone">Phone number (optional)</label>
+              <input type="tel" id="applicantPhone" name="phone" autocomplete="tel" maxlength="40">
+            </div>
+
+            <div class="form-group">
+              <label for="applicantLocation">Current location / time zone *</label>
+              <input type="text" id="applicantLocation" name="location" autocomplete="country-name" maxlength="120" placeholder="e.g. Munich, CET" required>
+            </div>
+
+            <div class="form-group">
+              <label for="applicationRole">Role applying for *</label>
+              <select id="applicationRole" name="role" required>
+                <option value="" disabled selected>Select a role</option>
+                <option value="frontend">Frontend Software Engineer</option>
+                <option value="backend">Backend Software Engineer</option>
+                <option value="ai-data">AI &amp; Data Software Engineer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="experienceLevel">Relevant professional experience *</label>
+              <select id="experienceLevel" name="experience" required>
+                <option value="" disabled selected>Select experience</option>
+                <option value="0-2">0–2 years</option>
+                <option value="3-5">3–5 years</option>
+                <option value="6-9">6–9 years</option>
+                <option value="10-plus">10+ years</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="applicantLinkedin">LinkedIn profile (optional)</label>
+              <input type="url" id="applicantLinkedin" name="linkedin" autocomplete="url" maxlength="500" placeholder="https://www.linkedin.com/in/your-profile">
+            </div>
+
+            <div class="form-group">
+              <label for="applicantPortfolio">Portfolio, GitHub, or personal website (optional)</label>
+              <input type="url" id="applicantPortfolio" name="portfolio" maxlength="500" placeholder="https://">
+            </div>
+
+            <div class="form-group">
+              <label for="applicantAvailability">Availability to start *</label>
+              <select id="applicantAvailability" name="availability" required>
+                <option value="" disabled selected>Select availability</option>
+                <option value="immediately">Immediately</option>
+                <option value="two-weeks">Within 2 weeks</option>
+                <option value="one-month">Within 1 month</option>
+                <option value="one-to-three-months">Within 1–3 months</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="applicantResume">Resume / CV (PDF or DOCX, up to 5 MB) *</label>
+              <input type="file" id="applicantResume" name="resume" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+            </div>
+
+            <div class="form-group">
+              <label for="applicantCoverLetter">Cover letter or note (optional)</label>
+              <textarea id="applicantCoverLetter" name="coverLetter" rows="5" maxlength="5000" placeholder="Tell us what interests you about this role."></textarea>
+            </div>
+
+            <p class="application-note">We use your details to review your application and contact you about the role. Contact career@d25.live with questions or to request removal of your application email.</p>
+
+            <label class="application-checkbox">
+              <input type="checkbox" name="accuracyConfirmed" required>
+              <span>I confirm that the information in my application is accurate. *</span>
+            </label>
+
+            <label class="application-checkbox">
+              <input type="checkbox" name="futureOpenings">
+              <span>Please consider me for future D25 openings. I understand my application details may be retained for that purpose.</span>
+            </label>
+
+            <p id="applicationFormStatus" class="form-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> D25 Global. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="career.html">Careers</a>
+        <a href="mailto:career@d25.live">career@d25.live</a>
+      </div>
+    </div>
+  </footer>
+
+  <section id="applicationSuccess" class="application-success" role="status" aria-live="polite" tabindex="-1" hidden>
+    <div class="application-success-card">
+      <span class="application-success-mark" aria-hidden="true">✓</span>
+      <p>Your application was sent to the D25 careers team. Thank you!</p>
+      <a class="application-success-link" href="career.html">Back to Careers</a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

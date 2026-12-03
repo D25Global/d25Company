@@ -100,6 +100,87 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const consultForm = document.getElementById('consultForm');
+  const consultFormStatus = document.getElementById('consultFormStatus');
+
+  if (consultForm && consultFormStatus) {
+    consultForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitButton = consultForm.querySelector('button[type="submit"]');
+      const formData = new FormData(consultForm);
+      submitButton.disabled = true;
+      consultFormStatus.textContent = 'Sending your request...';
+      consultFormStatus.className = 'form-status';
+
+      try {
+        const response = await fetch('/api/discovery', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(formData.entries()))
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Unable to send your request. Please try again.');
+        }
+
+        consultFormStatus.textContent = result.message;
+        consultFormStatus.classList.add('form-status-success');
+        consultForm.reset();
+      } catch (error) {
+        console.error('Discovery request submission failed:', error);
+        consultFormStatus.textContent = error.message || 'Unable to send your request. Please try again.';
+        consultFormStatus.classList.add('form-status-error');
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  }
+
+  const applicationForm = document.getElementById('applicationForm');
+  const applicationFormStatus = document.getElementById('applicationFormStatus');
+  const applicationSuccess = document.getElementById('applicationSuccess');
+
+  if (applicationForm && applicationFormStatus && applicationSuccess) {
+    const roleField = applicationForm.elements.role;
+    const requestedRole = new URLSearchParams(window.location.search).get('role');
+    if (requestedRole && Array.from(roleField.options).some(option => option.value === requestedRole)) {
+      roleField.value = requestedRole;
+    }
+
+    applicationForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitButton = applicationForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      applicationFormStatus.textContent = 'Sending your application...';
+      applicationFormStatus.className = 'form-status';
+
+      try {
+        const response = await fetch('/api/application', {
+          method: 'POST',
+          body: new FormData(applicationForm)
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Unable to send your application. Please try again.');
+        }
+
+        applicationForm.closest('main').hidden = true;
+        document.querySelector('.site-header').hidden = true;
+        document.querySelector('.site-footer').hidden = true;
+        applicationSuccess.hidden = false;
+      } catch (error) {
+        console.error('Job application submission failed:', error);
+        applicationFormStatus.textContent = error.message || 'Unable to send your application. Please try again.';
+        applicationFormStatus.classList.add('form-status-error');
+        submitButton.disabled = false;
+      }
+    });
+  }
+
   // Telemetry Line Chart Integration
   const telemetryCtx = document.getElementById('telemetryChart');
   let telemetryChartInstance = null;

@@ -527,18 +527,18 @@
       <h3 id="modalTitle">Schedule Technical Discovery</h3>
       <p class="modal-sub">Submit your project parameters and raw data requirements. Our engineering lead will respond within 12 hours.</p>
 
-      <form id="consultForm" onsubmit="event.preventDefault(); alert('Thank you! Your discovery request has been submitted to the D25 Global team.'); document.getElementById('modalBackdrop').classList.remove('active');">
+      <form id="consultForm">
         <div class="form-group">
           <label for="fieldName">Full Name</label>
-          <input type="text" id="fieldName" required placeholder="e.g. Dr. Alexander Wright" />
+          <input type="text" id="fieldName" name="name" required maxlength="120" placeholder="e.g. Dr. Alexander Wright" />
         </div>
         <div class="form-group">
           <label for="fieldEmail">Work Email</label>
-          <input type="email" id="fieldEmail" required placeholder="name@company.com" />
+          <input type="email" id="fieldEmail" name="email" required maxlength="254" placeholder="name@company.com" />
         </div>
         <div class="form-group">
           <label for="fieldScope">Primary Focus Area</label>
-          <select id="fieldScope" required>
+          <select id="fieldScope" name="scope" required>
             <option value="data-cleaning">Data Cleaning &amp; Pipeline Architecture</option>
             <option value="ai-llm">AI Fine-Tuning &amp; Model Quantization</option>
             <option value="full-stack">Full-Stack Web &amp; Microservices</option>
@@ -547,8 +547,9 @@
         </div>
         <div class="form-group">
           <label for="fieldNotes">Project Overview &amp; Data Specs</label>
-          <textarea id="fieldNotes" rows="4" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
+          <textarea id="fieldNotes" name="notes" rows="4" maxlength="5000" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
         </div>
+        <p id="consultFormStatus" class="form-status" role="status" aria-live="polite"></p>
         <button type="submit" class="btn btn-primary btn-block">Submit Discovery Request</button>
       </form>
     </div>

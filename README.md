@@ -91,33 +91,41 @@ Example outcomes featured on the landing page:
 
 ## Project Repository Overview
 
-This repo contains a responsive corporate landing page built with:
+This repo contains a responsive corporate landing page and a small Node.js API for Discovery and job application email delivery, built with:
 
 - HTML
 - CSS
 - JavaScript
+- Node.js, Express, Multer, and Nodemailer
 - Chart.js for analytics visuals
 
 ### File Structure
 
 - `index.html` — main company website content and structure
+- `career.html` — current job openings
+- `apply.html` — job application form
 - `styles.css` — styling and layout for the D25 brand and sections
 - `script.js` — navigation, modal behavior, and chart logic
+- `server.js` — static site server and email endpoints
 - `assets/` — media and branding assets
 
 ## How to Run
 
-Open `index.html` directly in a browser, or serve the project locally:
+Install dependencies and configure SMTP using your email provider's SMTP settings:
 
 ```bash
-python -m http.server 8000
+npm install
 ```
 
-Then visit:
+Copy `.env.example` to `.env` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASS`. The SMTP account should be authorized to send mail with the configured `MAIL_FROM` address. Discovery requests are emailed to `contact@d25.live`; job applications are emailed to `career@d25.live` with the resume attached. Application data is not stored in a separate database. Resumes are limited to PDF or DOCX files up to 5 MB and are processed in memory. SMTP credentials must be configured on the server and must never be added to client-side code.
+
+Start the site and API:
 
 ```bash
-http://localhost:8000
+npm start
 ```
+
+Then visit `http://localhost:3000`. Deploy the Node.js app on a host that supports Node.js and configure the same environment variables there. Without working SMTP configuration, the form reports a delivery error instead of showing a false success.
 
 ## Purpose of This Repository
 
