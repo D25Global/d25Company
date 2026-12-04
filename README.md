@@ -20,7 +20,7 @@ D25 operates with a global engineering model and has leadership presence across 
 - Headquarters: Zurich, Switzerland
 - Regional Nodes: San Francisco, Singapore
 - Focus Areas: Data engineering, AI systems, cloud infrastructure, enterprise web apps
-- Website: https://d25.dhiraj.live
+- Website: https://d25.live
 - Email: d25softwares@gmail.com
 - GitHub Organization: https://github.com/d25-Software
 
