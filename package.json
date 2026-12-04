@@ -1,15 +1,17 @@
 {
-  "name": "d25-company-site",
+  "name": "d25-technologies",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
     "test": "node --test"
   },
-  "dependencies": {
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "multer": "^2.5.0",
-    "nodemailer": "^10.6.3"
+  "overrides": {
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
   }
 }

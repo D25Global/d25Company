@@ -1,4 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const apiBaseUrl = ((window.D25_CONFIG && window.D25_CONFIG.apiBaseUrl) || '').replace(/\/$/, '');
+  const resetTurnstile = (form) => {
+    if (typeof window.resetD25Turnstile === 'function') {
+      window.resetD25Turnstile(form);
+    }
+  };
+
   // Update Footer Year
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
@@ -114,7 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
       consultFormStatus.className = 'form-status';
 
       try {
-        const response = await fetch('/api/discovery', {
+        if (!formData.get('cf-turnstile-response')) {
+          throw new Error('Please complete the security check and try again.');
+        }
+
+        const response = await fetch(`${apiBaseUrl}/api/discovery`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.fromEntries(formData.entries()))
@@ -128,10 +139,12 @@ document.addEventListener('DOMContentLoaded', () => {
         consultFormStatus.textContent = result.message;
         consultFormStatus.classList.add('form-status-success');
         consultForm.reset();
+        resetTurnstile(consultForm);
       } catch (error) {
         console.error('Discovery request submission failed:', error);
         consultFormStatus.textContent = error.message || 'Unable to send your request. Please try again.';
         consultFormStatus.classList.add('form-status-error');
+        resetTurnstile(consultForm);
       } finally {
         submitButton.disabled = false;
       }
@@ -158,9 +171,14 @@ document.addEventListener('DOMContentLoaded', () => {
       applicationFormStatus.className = 'form-status';
 
       try {
-        const response = await fetch('/api/application', {
+        const formData = new FormData(applicationForm);
+        if (!formData.get('cf-turnstile-response')) {
+          throw new Error('Please complete the security check and try again.');
+        }
+
+        const response = await fetch(`${apiBaseUrl}/api/application`, {
           method: 'POST',
-          body: new FormData(applicationForm)
+          body: formData
         });
         const result = await response.json();
 
@@ -176,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('Job application submission failed:', error);
         applicationFormStatus.textContent = error.message || 'Unable to send your application. Please try again.';
         applicationFormStatus.classList.add('form-status-error');
+        resetTurnstile(applicationForm);
         submitButton.disabled = false;
       }
     });

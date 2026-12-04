@@ -549,12 +549,19 @@
           <label for="fieldNotes">Project Overview &amp; Data Specs</label>
           <textarea id="fieldNotes" name="notes" rows="4" maxlength="5000" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
         </div>
+        <div class="form-group">
+          <div data-turnstile-widget></div>
+          <input type="hidden" name="cf-turnstile-response" value="">
+        </div>
         <p id="consultFormStatus" class="form-status" role="status" aria-live="polite"></p>
         <button type="submit" class="btn btn-primary btn-block">Submit Discovery Request</button>
       </form>
     </div>
   </div>
 
+  <script src="config.js"></script>
+  <script src="turnstile.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onD25TurnstileLoad&amp;render=explicit" async defer></script>
   <script src="script.js"></script>
 </body>
 </html>

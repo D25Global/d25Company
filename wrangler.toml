@@ -1,0 +1,31 @@
+name = "d25-technologies"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:8787,http://127.0.0.1:8787,https://uat.d25.live,https://www.d25.live,https://d25.live"
+CONTACT_EMAIL = "contact@d25.live"
+CAREERS_EMAIL = "career@d25.live"
+CONTACT_FROM = "D25 Global <contact@d25.live>"
+CAREERS_FROM = "D25 Careers <career@d25.live>"
+
+[env.uat]
+name = "d25-technologies-uat"
+routes = [
+  { pattern = "uat.d25.live", custom_domain = true }
+]
+vars = { ALLOWED_ORIGINS = "https://uat.d25.live", CONTACT_EMAIL = "contact@d25.live", CAREERS_EMAIL = "career@d25.live", CONTACT_FROM = "D25 Global <contact@d25.live>", CAREERS_FROM = "D25 Careers <career@d25.live>" }
+
+[env.production]
+name = "d25-technologies-prod"
+routes = [
+  { pattern = "www.d25.live", custom_domain = true },
+  { pattern = "d25.live", custom_domain = true }
+]
+vars = { ALLOWED_ORIGINS = "https://www.d25.live,https://d25.live", CONTACT_EMAIL = "contact@d25.live", CAREERS_EMAIL = "career@d25.live", CONTACT_FROM = "D25 Global <contact@d25.live>", CAREERS_FROM = "D25 Careers <career@d25.live>" }

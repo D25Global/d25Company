@@ -1,184 +1,174 @@
 # D25 Global Website
 
-This repository contains the D25 Global website and a small Node.js server for its public contact and careers forms. The server serves the website, validates form submissions, and sends email through an SMTP provider.
+The D25 Global website is deployed as a Cloudflare Worker with Static Assets. The Worker serves the site and handles its public forms. Discovery requests and job applications are delivered through Brevo's HTTP API; Cloudflare Turnstile is verified server-side to reduce automated submissions. Form data and resumes are emailed, not saved in an application database.
 
-## Features
+## Architecture
 
-- **Company website:** responsive landing page, blog, and company information.
-- **Careers page:** lists open roles and links to a role-specific application page.
-- **Job applications:** collects applicant details and a resume, sends the application to `career@d25.live`, then sends a personalized confirmation email to the applicant.
-- **Discovery requests:** collects contact details and project requirements, then emails the request to `contact@d25.live`.
-- **Application confirmation:** after the email sends succeed, the applicant sees a confirmation screen with a link back to Careers.
+- **UAT:** the Worker serves the site and API on `https://uat.d25.live`.
+- **Production:** the Worker serves the site and API on `https://www.d25.live` and `https://d25.live`.
+- **API routes:** same-origin `POST /api/discovery` and `POST /api/application`; the frontend selects its current origin automatically.
+- **Email:** Brevo transactional email API, with Discovery requests sent to `contact@d25.live` and applications sent to `career@d25.live`.
+- **Bot protection:** Turnstile widget in the browser and Siteverify validation in the Worker.
+- **Storage:** no application database or resume file storage is configured.
 
-## Application email flow
+## Forms and email flow
 
-1. A visitor selects **Apply for this role** on `career.html`. The selected role is passed to `apply.html` and preselected in the form.
-2. The applicant provides their name, email, location/time zone, role, experience, availability, and resume. Phone, LinkedIn, portfolio, cover note, and future-opening opt-in are optional. The accuracy confirmation is required.
-3. The server validates the fields and resume. It accepts PDF and DOCX resumes up to 5 MB.
-4. The full application and resume attachment are emailed to `career@d25.live`.
-5. A separate confirmation email is sent from `career@d25.live` to the applicant. It dynamically includes the applicant's name and selected role, and contains D25 website and social links. It does not include the resume attachment.
-6. The success screen is shown after both emails are accepted by the SMTP provider.
+### Discovery requests
 
-If the careers email succeeds but the applicant confirmation email fails, the API reports that partial result instead of showing the normal success screen. The application is still in the careers inbox; avoid blindly retrying in that case, as a retry can create a duplicate application email.
+The homepage Discovery form sends `name`, `email`, `scope`, `notes`, and the Turnstile response to `POST /api/discovery`. The Worker validates the fields and Turnstile response, then sends a message to `contact@d25.live` with the requester as Reply-To.
 
-The application confirmation sender, `career@d25.live`, must be verified and authorized by the configured SMTP provider.
+### Job applications
 
-## Discovery request email flow
+The Careers page links to `apply.html` with the selected role. The form collects contact details, location, role, experience, availability, optional links and cover note, a future-openings preference, the required accuracy confirmation, and a resume.
 
-The **Schedule Technical Discovery** form on `index.html` collects a name, work email, focus area, and optional project notes. Its submission is sent to `contact@d25.live`. The server validates the input and the page displays success or an error based on the API response.
+The Worker accepts PDF and DOCX resumes up to 5 MiB. It checks the extension, MIME type, and basic file signature, then:
 
-## Data handling
+1. Emails the application and resume attachment to `career@d25.live`.
+2. Sends a personalized confirmation from `career@d25.live` to the applicant, with the selected role and D25 links.
+3. Shows the application success screen only after both email requests are accepted by Brevo.
 
-- Applicant details and resumes are **not stored in an application database**.
-- Resume files are held in memory while the request is processed and attached to the email; the application does not write them to disk.
-- The careers mailbox and the SMTP/email providers will retain messages according to their own settings. The future-openings checkbox value is included in the careers notification.
-- Discovery requests are emailed to the contact mailbox and are not written to a database.
-- Do not request or submit personal information that is not needed to evaluate an application.
+If the application email succeeds but its confirmation email fails, the API reports that partial result. The application remains in the Careers inbox; retrying could send a duplicate.
 
-Before using the form for real applicants, publish an appropriate privacy notice and decide who can access the careers mailbox and how long application emails should be retained.
+Email-provider acceptance does not guarantee inbox delivery. Check Brevo transactional email logs and the recipient mailbox when validating production mail.
 
-## Technology
+## Prerequisites
 
-- HTML, CSS, and browser JavaScript
-- Node.js and Express
-- Nodemailer for SMTP email delivery
-- Multer for in-memory resume uploads
-- Chart.js for landing-page visualizations
-- Node's built-in test runner for API tests
+- Node.js 20 or newer and npm.
+- A Cloudflare account with the `d25.live` zone available to that account.
+- A Brevo account with a Brevo v3 API key and `d25.live` authorized for the sender addresses. If the domain and senders are already verified in Brevo, no provider migration is required.
+- A Turnstile widget configured for the production website hostname and for any local/test hostnames you plan to use.
 
-Use Node.js 18 or newer; Node.js 20 or 22 is recommended.
-
-## Repository files
-
-| File or directory | Purpose |
-| --- | --- |
-| `index.html` | Main company landing page and Discovery form |
-| `blog.html` | Blog page |
-| `career.html` | Current roles and Apply links |
-| `apply.html` | Job application form and submission confirmation |
-| `styles.css` | Shared site and application styling |
-| `script.js` | Navigation, form submissions, and page interactions |
-| `server.js` | Express server, validation, email templates, and static page routes |
-| `server.test.js` | Tests for email routing, validation, and application page delivery |
-| `package.json` / `package-lock.json` | Node scripts and locked dependencies |
-| `.env.example` | SMTP configuration template; contains placeholders only |
-| `.gitignore` | Excludes `.env`, dependencies, and local npm logs |
-| `assets/` | Images, logo, and other site assets |
+Do not paste API keys or secrets into source files, browser code, GitHub issues, or chat. The Turnstile **site key** is public and belongs in `public/config.js`; the Turnstile secret key and Brevo v3 API key must remain server-side. The Brevo SMTP relay key is not a Brevo REST API key; use an API key created under Brevo's API Keys settings.
 
 ## Local setup
 
-Install dependencies:
+Install the Wrangler development dependency:
 
 ```powershell
 npm.cmd install
 ```
 
-If you do not already have a local `.env`, copy the example:
+Configure the public Turnstile site key in `public/config.js`:
 
-```powershell
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```js
+turnstileSiteKey: 'your_public_turnstile_site_key'
 ```
 
-Edit `.env` and set the real SMTP values. Do not overwrite an existing working `.env` with the placeholder file, commit `.env`, or put SMTP credentials in browser code.
-
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `SMTP_HOST` | Yes | SMTP server hostname |
-| `SMTP_PORT` | Yes | SMTP port; commonly `587` or `465` |
-| `SMTP_USER` | Yes | SMTP authentication login |
-| `SMTP_PASS` | Yes | SMTP password or provider-generated SMTP key |
-| `MAIL_FROM` | Recommended | Verified sender for Discovery and careers notification emails; defaults to `SMTP_USER` if omitted |
-| `PORT` | No | Local/server listening port; defaults to `3000` |
-
-The careers confirmation email always uses `career@d25.live` as its From and Reply-To address. Verify that address with the SMTP provider before testing applicant confirmations. `MAIL_FROM` must also be authorized to send through the provider.
-
-Start the site and API:
+Create `.dev.vars` for local Worker secrets only if it does not already exist. Preserve an existing file rather than overwriting it:
 
 ```powershell
-npm.cmd start
+if (!(Test-Path .dev.vars)) { Copy-Item .dev.vars.example .dev.vars }
 ```
 
-Open `http://localhost:3000`. Press **Ctrl+C** in the terminal to stop the server. If port 3000 is already in use, set a different `PORT` in `.env`, restart the server, and visit that port instead.
+Set `BREVO_API_KEY` and `TURNSTILE_SECRET_KEY` in `.dev.vars`. Use a Brevo v3 API key; do not use the SMTP relay key. `.dev.vars` is gitignored.
 
-In Command Prompt or a compatible shell, `npm install` and `npm start` can be used instead of the PowerShell `npm.cmd` commands.
+Start the local Worker:
 
-## API behavior
+```powershell
+npm.cmd run dev
+```
+
+Open the Wrangler URL printed in the terminal (normally `http://localhost:8787`). The local browser config points API requests to the same origin. A Turnstile key must be configured for the local hostname before either form can submit.
+
+## Production setup and deployment
+
+1. Confirm the Cloudflare account controls the `dhiraj.live` zone and that the configured hostnames are available.
+2. In Cloudflare Turnstile, allow the UAT and production hostnames (`uat.d25.live`, `www.d25.live`, and `d25.live`) on the widget. Add `localhost` if you will test locally.
+3. In Brevo, ensure `d25.live` is authenticated and the senders `contact@d25.live` and `career@d25.live` are authorized. Existing verified Brevo domain settings can be reused.
+4. Put the Turnstile **site key** in `public/config.js`. This value is intentionally public.
+5. Authenticate Wrangler:
+
+   ```powershell
+   npx wrangler login
+   ```
+
+6. Add the secrets separately to both Wrangler environments. Wrangler prompts for each value:
+
+   ```powershell
+   npx wrangler secret put BREVO_API_KEY --env uat
+   npx wrangler secret put TURNSTILE_SECRET_KEY --env uat
+   npx wrangler secret put BREVO_API_KEY --env production
+   npx wrangler secret put TURNSTILE_SECRET_KEY --env production
+   ```
+
+7. Deploy UAT first, then production:
+
+   ```powershell
+   npx wrangler deploy --env uat
+   npx wrangler deploy --env production
+   ```
+
+`wrangler.toml` configures the Worker Static Assets binding, `/api/*` routes, environment-specific custom domains, email addresses, and allowed website origins. UAT and production have separate Worker secrets; adding a secret to one environment does not add it to the other. Review the domains and allowed origins before deploying. Cloudflare account access and DNS/zone authorization are required; deployment is not performed automatically by this repository.
+
+## API reference
 
 ### `POST /api/discovery`
 
-Accepts JSON with:
+Content type: `application/json`.
 
-- `name` - applicant/contact name
-- `email` - reply-to address
-- `scope` - one of `data-cleaning`, `ai-llm`, `full-stack`, or `automation`
-- `notes` - optional project overview
+Fields:
 
-The recipient is fixed to `contact@d25.live`; it cannot be selected by the browser.
+- `name` — required, up to 120 characters.
+- `email` — required, valid email address.
+- `scope` — one of `data-cleaning`, `ai-llm`, `full-stack`, or `automation`.
+- `notes` — optional, up to 5,000 characters.
+- `cf-turnstile-response` — required Turnstile token.
 
 ### `POST /api/application`
 
-Accepts `multipart/form-data` with:
+Content type: `multipart/form-data`.
 
-- `name`, `email`, `location`, `role`, `experience`, `availability`
-- `resume` - required PDF or DOCX file, maximum 5 MB
-- `phone`, `linkedin`, `portfolio`, and `coverLetter` - optional
-- `accuracyConfirmed` - required checkbox
-- `futureOpenings` - optional checkbox
+Fields:
 
-Supported role values are `frontend`, `backend`, and `ai-data`. The server checks field values, file extension, declared MIME type, and basic file signature. The careers recipient is fixed to `career@d25.live`.
+- Required: `name`, `email`, `location`, `role`, `experience`, `availability`, `resume`, `accuracyConfirmed`, and `cf-turnstile-response`.
+- Optional: `phone`, `linkedin`, `portfolio`, `coverLetter`, and `futureOpenings`.
+- Supported role values: `frontend`, `backend`, and `ai-data`.
+- Resume: PDF or DOCX, up to 5 MiB.
 
-### Responses and failures
+The recipient addresses are fixed in the Worker environment, not accepted from browser input.
 
-- `200` - required email(s) accepted by SMTP
-- `400` - invalid fields, unsupported file, or missing required application confirmation
-- `413` - resume is over the 5 MB limit
-- `502` - SMTP delivery failed; for applications, the response explains if the careers notification was delivered but the applicant confirmation failed
-- `503` - SMTP is not configured
+### Responses
 
-The application success page is shown only when the server reports both the careers notification and applicant confirmation as sent.
+- `200` — all required email requests were accepted by Brevo.
+- `400` — invalid fields, file type/signature, missing required checkbox, or failed/missing Turnstile token.
+- `403` — origin is not allowed or Turnstile verification failed.
+- `413` — request/resume is too large.
+- `415` — unsupported request content type.
+- `502` — external verification/email service failed, or application confirmation email failed after the Careers email succeeded.
+- `503` — required Turnstile configuration is missing.
 
-## Testing
+## Tests
 
-Run the automated tests:
+Run the Node.js test suite:
 
 ```powershell
 npm.cmd test
 ```
 
-The tests use a mock mailer. They check validation, recipients, resume attachment handling, personalized confirmation content, and static page serving; they do **not** send real email. To check live delivery, submit a test application after configuring valid SMTP credentials and verifying `career@d25.live` with the provider.
+The tests call the Worker handler directly and mock Turnstile and Brevo requests. They cover form validation, CORS, resume limits, email routing, partial application delivery, and static asset forwarding. Tests do not send real email or require Cloudflare credentials.
 
-Check installed dependencies for known advisories:
+## Data handling and operational notes
 
-```powershell
-npm.cmd audit
-```
+- Applications and Discovery requests are not persisted by this project; they are sent to the configured email addresses.
+- The resume is held in request memory while being validated and attached. The Worker does not write uploaded files to disk.
+- Brevo and mailbox retention are governed by their own account settings and policies.
+- The future-openings checkbox value is included in the Careers email. Decide and publish an appropriate retention period and privacy notice before collecting real applicant data.
+- Restrict access to the careers mailbox and use Brevo delivery monitoring. Do not log full form contents, resume data, or secrets.
+- Turnstile helps reduce bots but does not replace rate limiting or abuse monitoring.
 
-## Deployment
+## Project layout
 
-Deploy this as a Node.js application, not as static files only. The production host must:
-
-1. Install dependencies from `package-lock.json` (`npm ci`).
-2. Start the server with `npm start`.
-3. Provide the SMTP environment variables through its secret/environment-variable settings.
-4. Set `PORT` if required by the host.
-5. Serve the site over HTTPS and ensure the SMTP provider authorizes both configured sender addresses.
-
-Never deploy SMTP credentials in `script.js`, HTML, or any other browser-accessible file. The `.env` file is for local development and is ignored by Git.
-
-## Suggested next improvements
-
-Prioritize these before increasing public traffic or storing more applicant data:
-
-1. **Applicant privacy and access:** publish a privacy notice, define a retention/deletion period, and restrict mailbox access to the hiring team before collecting real applications.
-2. **Spam protection:** add server-side rate limiting and a honeypot or CAPTCHA to both public forms.
-3. **Email reliability:** add a provider sandbox/integration test, delivery monitoring, and an idempotency strategy to reduce duplicate applications after partial email failure.
-4. **Resume safeguards:** strengthen DOCX validation and consider malware scanning before forwarding attachments.
-5. **Application tracking:** if email becomes difficult to manage, evaluate a small ATS or a database with private file storage and an authenticated staff-only view. This would change the current email-only data flow and require an access/retention plan.
-6. **Operational visibility:** add structured, privacy-conscious logs and alerts for failed delivery without logging full application contents or credentials.
-
-## License
-
-This repository does not currently include a license file. Check the repository settings or ask the project owner about licensing.
+| Path | Purpose |
+| --- | --- |
+| `public/` | Static website, styles, browser scripts, and assets |
+| `public/config.js` | Public API URL selection and Turnstile site-key setting |
+| `public/turnstile.js` | Browser Turnstile widget/token handling |
+| `src/index.js` | Worker router, static assets, and CORS |
+| `src/routes/` | Discovery and application API handlers |
+| `src/utils/` | Field validation, Turnstile Siteverify, and Brevo email helpers |
+| `wrangler.toml` | Worker, assets, domains, and public environment configuration |
+| `.dev.vars.example` | Local-only secret template; contains placeholders |
+| `server.test.js` | Worker unit and integration tests using mocked external services |
 
 ## Contact
 
