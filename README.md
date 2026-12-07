@@ -167,7 +167,7 @@ The tests call the Worker handler directly and mock Turnstile and Brevo requests
 | `src/routes/` | Discovery and application API handlers |
 | `src/utils/` | Field validation, Turnstile Siteverify, and Brevo email helpers |
 | `wrangler.toml` | Worker, assets, domains, and public environment configuration |
-| `.dev.vars.example` | Local-only secret template; contains placeholders |
+| `.dev.vars` | Local Worker secrets; gitignored and must never be committed |
 | `server.test.js` | Worker unit and integration tests using mocked external services |
 
 ## Contact
