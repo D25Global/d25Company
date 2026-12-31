@@ -117,36 +117,197 @@ document.addEventListener('DOMContentLoaded', () => {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  const videoPlayerDialog = document.getElementById('videoPlayerDialog');
-  const videoPlayerFrame = document.getElementById('videoPlayerFrame');
-  const videoPlayerTitle = document.getElementById('videoPlayerTitle');
-  const closeVideoPlayer = document.getElementById('closeVideoPlayer');
-  const canShowVideoDialog = videoPlayerDialog
-    && typeof videoPlayerDialog.showModal === 'function'
-    && typeof videoPlayerDialog.close === 'function';
-  let activeVideoTrigger = null;
+  const noirScreenshotCarousel = document.querySelector('.noir-screenshot-carousel');
+  if (noirScreenshotCarousel) {
+    const screenshotViewport = noirScreenshotCarousel.querySelector('.noir-screenshot-viewport');
+    const screenshotTrack = noirScreenshotCarousel.querySelector('.noir-screenshot-track');
+    const screenshotSlides = screenshotTrack
+      ? Array.from(screenshotTrack.querySelectorAll('.noir-screenshot-card'))
+      : [];
+    const previousScreenshot = noirScreenshotCarousel.querySelector('#noirScreenshotPrevious');
+    const nextScreenshot = noirScreenshotCarousel.querySelector('#noirScreenshotNext');
+    const screenshotStatus = noirScreenshotCarousel.querySelector('#noirScreenshotStatus');
 
-  if (canShowVideoDialog && videoPlayerFrame && videoPlayerTitle && closeVideoPlayer) {
-    const closePlayer = () => {
-      if (!videoPlayerDialog.open) return;
-      videoPlayerFrame.replaceChildren();
-      videoPlayerDialog.close();
-    };
+    if (!screenshotViewport || !screenshotTrack || screenshotSlides.length === 0 || !previousScreenshot || !nextScreenshot || !screenshotStatus) {
+      console.error('Noir screenshot carousel markup is incomplete.');
+    } else {
+      let activeScreenshot = 0;
+      let scrollUpdateTimer;
+      let navigationFallbackTimer;
+      let scrollAnimationFrame;
+      let isProgrammaticScroll = false;
+      const originalScrollSnapType = screenshotViewport.style.scrollSnapType;
 
-    closeVideoPlayer.addEventListener('click', closePlayer);
-    videoPlayerDialog.addEventListener('click', (event) => {
-      if (event.target === videoPlayerDialog) closePlayer();
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !videoPlayerDialog.open) return;
-      event.preventDefault();
-      closePlayer();
-    });
-    videoPlayerDialog.addEventListener('close', () => {
-      videoPlayerFrame.replaceChildren();
-      if (activeVideoTrigger) activeVideoTrigger.focus();
-      activeVideoTrigger = null;
-    });
+      const makeLoopClone = (slide) => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.removeAttribute('role');
+        clone.removeAttribute('aria-roledescription');
+        clone.removeAttribute('aria-label');
+        const image = clone.querySelector('img');
+        if (image) image.alt = '';
+        return clone;
+      };
+
+      screenshotTrack.insertBefore(makeLoopClone(screenshotSlides[screenshotSlides.length - 1]), screenshotSlides[0]);
+      screenshotTrack.appendChild(makeLoopClone(screenshotSlides[0]));
+      const carouselSlides = Array.from(screenshotTrack.querySelectorAll('.noir-screenshot-card'));
+
+      const updateControls = () => {
+        screenshotStatus.textContent = `${activeScreenshot + 1} / ${screenshotSlides.length}`;
+        previousScreenshot.disabled = isProgrammaticScroll;
+        nextScreenshot.disabled = isProgrammaticScroll;
+      };
+
+      const getClosestScreenshot = () => {
+        const viewportCenter = screenshotViewport.getBoundingClientRect().left + screenshotViewport.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+
+        carouselSlides.forEach((slide, index) => {
+          const slideRect = slide.getBoundingClientRect();
+          const slideCenter = slideRect.left + slideRect.width / 2;
+          const distance = Math.abs(viewportCenter - slideCenter);
+          if (distance < closestDistance) {
+            closestIndex = index;
+            closestDistance = distance;
+          }
+        });
+
+        return closestIndex;
+      };
+
+      const centerScreenshot = (visualIndex, smooth = true) => {
+        const viewportRect = screenshotViewport.getBoundingClientRect();
+        const slideRect = carouselSlides[visualIndex].getBoundingClientRect();
+        const left = screenshotViewport.scrollLeft
+          + slideRect.left
+          - viewportRect.left
+          - (screenshotViewport.clientWidth - slideRect.width) / 2;
+
+        if (!smooth || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          screenshotViewport.scrollTo({ left, behavior: 'auto' });
+          return;
+        }
+
+        window.cancelAnimationFrame(scrollAnimationFrame);
+        screenshotViewport.style.scrollSnapType = 'none';
+        const start = screenshotViewport.scrollLeft;
+        const distance = left - start;
+        const startTime = performance.now();
+        const animateScroll = (time) => {
+          const progress = Math.min((time - startTime) / 420, 1);
+          const easedProgress = 1 - Math.pow(1 - progress, 3);
+          screenshotViewport.scrollLeft = start + distance * easedProgress;
+
+          if (progress < 1) {
+            scrollAnimationFrame = window.requestAnimationFrame(animateScroll);
+          } else {
+            screenshotViewport.style.scrollSnapType = originalScrollSnapType;
+          }
+        };
+        scrollAnimationFrame = window.requestAnimationFrame(animateScroll);
+      };
+
+      const showNextScreenshot = () => {
+        if (isProgrammaticScroll) return;
+        const isLastScreenshot = activeScreenshot === screenshotSlides.length - 1;
+        activeScreenshot = (activeScreenshot + 1) % screenshotSlides.length;
+        navigateToScreenshot(isLastScreenshot ? screenshotSlides.length + 1 : activeScreenshot + 1);
+      };
+
+      const showPreviousScreenshot = () => {
+        if (isProgrammaticScroll) return;
+        const isFirstScreenshot = activeScreenshot === 0;
+        activeScreenshot = (activeScreenshot - 1 + screenshotSlides.length) % screenshotSlides.length;
+        navigateToScreenshot(isFirstScreenshot ? 0 : activeScreenshot + 1);
+      };
+
+      const syncAfterScroll = () => {
+        const visualIndex = getClosestScreenshot();
+        if (visualIndex === 0) {
+          activeScreenshot = screenshotSlides.length - 1;
+          updateControls();
+          centerScreenshot(screenshotSlides.length, false);
+        } else if (visualIndex === carouselSlides.length - 1) {
+          activeScreenshot = 0;
+          updateControls();
+          centerScreenshot(1, false);
+        } else {
+          activeScreenshot = visualIndex - 1;
+          updateControls();
+        }
+      };
+
+      const finishNavigation = () => {
+        window.clearTimeout(scrollUpdateTimer);
+        window.clearTimeout(navigationFallbackTimer);
+        screenshotViewport.style.scrollSnapType = originalScrollSnapType;
+        isProgrammaticScroll = false;
+        syncAfterScroll();
+        updateControls();
+      };
+
+      const navigateToScreenshot = (visualIndex) => {
+        if (isProgrammaticScroll) return;
+
+        if (getClosestScreenshot() === visualIndex) {
+          updateControls();
+          return;
+        }
+
+        isProgrammaticScroll = true;
+        updateControls();
+        centerScreenshot(visualIndex);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finishNavigation();
+          return;
+        }
+        navigationFallbackTimer = window.setTimeout(finishNavigation, 900);
+      };
+
+      previousScreenshot.addEventListener('click', showPreviousScreenshot);
+      nextScreenshot.addEventListener('click', showNextScreenshot);
+
+      screenshotViewport.addEventListener('scroll', () => {
+        window.clearTimeout(scrollUpdateTimer);
+        scrollUpdateTimer = window.setTimeout(() => {
+          if (isProgrammaticScroll) {
+            finishNavigation();
+          } else {
+            syncAfterScroll();
+          }
+        }, 120);
+      }, { passive: true });
+
+      screenshotViewport.addEventListener('keydown', (event) => {
+        if (isProgrammaticScroll) return;
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showPreviousScreenshot();
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showNextScreenshot();
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          activeScreenshot = 0;
+          updateControls();
+          navigateToScreenshot(1);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          activeScreenshot = screenshotSlides.length - 1;
+          updateControls();
+          navigateToScreenshot(screenshotSlides.length);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!isProgrammaticScroll) centerScreenshot(activeScreenshot + 1, false);
+      });
+      updateControls();
+      centerScreenshot(1, false);
+    }
   }
 
   document.querySelectorAll('.video-preview[data-video-id]').forEach((preview) => {
@@ -156,10 +317,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (
       !playButton
-      || !canShowVideoDialog
-      || !videoPlayerFrame
-      || !videoPlayerTitle
-      || !closeVideoPlayer
       || !/^[A-Za-z0-9_-]{11}$/.test(videoId || '')
       || !videoTitle
     ) {
@@ -167,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    preview.addEventListener('click', () => {
+    playButton.addEventListener('click', () => {
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
       iframe.title = `${videoTitle} video player`;
@@ -175,10 +332,8 @@ document.addEventListener('DOMContentLoaded', () => {
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
 
-      activeVideoTrigger = playButton;
-      videoPlayerTitle.textContent = videoTitle;
-      videoPlayerFrame.replaceChildren(iframe);
-      videoPlayerDialog.showModal();
+      preview.classList.add('is-playing');
+      preview.replaceChildren(iframe);
     });
   });
 
@@ -368,19 +523,27 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         label: 'Data Integrity Accuracy (%)',
         data: [98.2, 98.9, 99.1, 99.4, 99.6, 99.7],
-        borderColor: '#B81D34',
-        backgroundColor: 'rgba(184, 29, 52, 0.08)',
+        borderColor: '#526de5',
+        backgroundColor: 'rgba(82, 109, 229, 0.1)',
         fill: true,
-        tension: 0.2,
-        pointBackgroundColor: '#B81D34'
+        tension: 0.32,
+        borderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+        pointBackgroundColor: '#526de5',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2
       },
       {
         label: 'Raw Unsanitized Baseline (%)',
         data: [82.0, 83.5, 81.8, 84.0, 82.5, 83.1],
-        borderColor: '#6E6862',
+        borderColor: '#aab4c3',
         borderDash: [5, 5],
         fill: false,
-        tension: 0.2
+        tension: 0.32,
+        borderWidth: 2,
+        pointRadius: 2,
+        pointHoverRadius: 4
       }
     ]
   };
@@ -391,19 +554,27 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         label: 'Quantized D25 Model Latency (ms)',
         data: [42, 65, 88, 105, 118],
-        borderColor: '#B81D34',
-        backgroundColor: 'rgba(184, 29, 52, 0.08)',
+        borderColor: '#526de5',
+        backgroundColor: 'rgba(82, 109, 229, 0.1)',
         fill: true,
-        tension: 0.2,
-        pointBackgroundColor: '#B81D34'
+        tension: 0.32,
+        borderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+        pointBackgroundColor: '#526de5',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2
       },
       {
         label: 'Standard FP16 Model Latency (ms)',
         data: [180, 290, 420, 580, 710],
-        borderColor: '#6E6862',
+        borderColor: '#aab4c3',
         borderDash: [5, 5],
         fill: false,
-        tension: 0.2
+        tension: 0.32,
+        borderWidth: 2,
+        pointRadius: 2,
+        pointHoverRadius: 4
       }
     ]
   };
@@ -415,23 +586,49 @@ document.addEventListener('DOMContentLoaded', () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        animation: { duration: 450 },
+        interaction: { intersect: false, mode: 'index' },
         plugins: {
           legend: {
             position: 'top',
+            align: 'start',
             labels: {
-              font: { family: 'Space Grotesk', size: 12 },
-              color: '#F4F5F7'
+              usePointStyle: true,
+              pointStyle: 'circle',
+              boxWidth: 7,
+              boxHeight: 7,
+              padding: 20,
+              font: { family: 'Space Grotesk', size: 11 },
+              color: '#596579'
             }
+          },
+          tooltip: {
+            backgroundColor: '#172033',
+            titleFont: { family: 'Space Grotesk', size: 11 },
+            bodyFont: { family: 'JetBrains Mono', size: 11 },
+            padding: 11,
+            cornerRadius: 8,
+            displayColors: true,
+            usePointStyle: true
           }
         },
         scales: {
           x: {
-            grid: { color: 'rgba(255, 255, 255, 0.12)' },
-            ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#D5DAE3' }
+            border: { display: false },
+            grid: { display: false },
+            ticks: {
+              autoSkip: true,
+              maxTicksLimit: 4,
+              maxRotation: 0,
+              minRotation: 0,
+              font: { family: 'JetBrains Mono', size: 10 },
+              color: '#7a8495'
+            }
           },
           y: {
-            grid: { color: 'rgba(255, 255, 255, 0.12)' },
-            ticks: { font: { family: 'JetBrains Mono', size: 11 }, color: '#D5DAE3' }
+            border: { display: false },
+            grid: { color: '#edf0f5', drawTicks: false },
+            ticks: { padding: 10, font: { family: 'JetBrains Mono', size: 10 }, color: '#7a8495' }
           }
         }
       }
@@ -439,20 +636,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnChartData = document.getElementById('btnChartData');
     const btnChartModel = document.getElementById('btnChartModel');
+    const telemetryChartPanel = document.getElementById('telemetryChartPanel');
 
-    if (btnChartData && btnChartModel) {
-      btnChartData.addEventListener('click', () => {
-        btnChartData.classList.add('active');
-        btnChartModel.classList.remove('active');
-        telemetryChartInstance.data = chartDataCleaning;
+    if (btnChartData && btnChartModel && telemetryChartPanel) {
+      const selectChart = (selectedTab, data) => {
+        const otherTab = selectedTab === btnChartData ? btnChartModel : btnChartData;
+        selectedTab.classList.add('active');
+        selectedTab.setAttribute('aria-selected', 'true');
+        selectedTab.tabIndex = 0;
+        otherTab.classList.remove('active');
+        otherTab.setAttribute('aria-selected', 'false');
+        otherTab.tabIndex = -1;
+        telemetryChartPanel.setAttribute('aria-labelledby', selectedTab.id);
+        telemetryChartInstance.data = data;
         telemetryChartInstance.update();
-      });
+      };
 
-      btnChartModel.addEventListener('click', () => {
-        btnChartModel.classList.add('active');
-        btnChartData.classList.remove('active');
-        telemetryChartInstance.data = chartModelLatency;
-        telemetryChartInstance.update();
+      btnChartData.addEventListener('click', () => selectChart(btnChartData, chartDataCleaning));
+      btnChartModel.addEventListener('click', () => selectChart(btnChartModel, chartModelLatency));
+
+      [btnChartData, btnChartModel].forEach((tab, index, tabs) => {
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          const nextTab = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          nextTab.focus();
+          nextTab.click();
+        });
       });
     }
   }

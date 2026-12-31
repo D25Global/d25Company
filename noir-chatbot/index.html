@@ -6,7 +6,7 @@
   <title>NOIR Chatbot | D25 Global</title>
   <meta name="description" content="NOIR is an AI-powered Google Workspace assistant for Gmail, Calendar, Sheets, and Tasks, with Ask, Plan, and approval-based Act modes.">
   <link rel="canonical" href="/noir-chatbot/">
-  <link rel="icon" type="image/png" href="../assets/D25 Square.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/d25-favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -42,6 +42,45 @@
         <div class="noir-hero-actions">
           <a class="btn page-hero-cta" href="https://d25.dhiraj.live/" target="_blank" rel="noopener">Open Noir</a>
           <a class="noir-api-link" href="https://api.dhiraj.live/docs" target="_blank" rel="noopener">API documentation</a>
+        </div>
+      </div>
+    </section>
+    <section class="noir-media-section" aria-labelledby="noir-media-heading">
+      <div class="container">
+        <div class="section-header noir-media-header">
+          <span class="eyebrow">NOIR ON EVERY SCREEN</span>
+          <h2 id="noir-media-heading">A closer look at Noir.</h2>
+          <p class="section-lead">Swipe through the product screens to see how Noir brings connected context, grounded answers, and reviewable actions together.</p>
+        </div>
+        <div class="noir-screenshot-carousel" role="region" aria-roledescription="carousel" aria-label="Noir product screenshots">
+          <div class="noir-carousel-toolbar">
+            <span class="noir-carousel-hint">Swipe or use the arrows</span>
+            <div class="noir-carousel-controls">
+              <button class="noir-carousel-button" id="noirScreenshotPrevious" type="button" aria-label="Previous screenshot" aria-controls="noirScreenshotViewport">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <span class="noir-carousel-status" id="noirScreenshotStatus" aria-live="polite">1 / 4</span>
+              <button class="noir-carousel-button" id="noirScreenshotNext" type="button" aria-label="Next screenshot" aria-controls="noirScreenshotViewport">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="noir-screenshot-viewport" id="noirScreenshotViewport" tabindex="0" aria-label="Product screenshots. Use the left and right arrow keys to browse.">
+            <div class="noir-screenshot-track">
+              <figure class="noir-screenshot-card" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <img src="../assets/noir-mobile-home.webp" alt="Noir mobile welcome screen with Google sign-in and an overview of Ask, Plan, and Act." loading="lazy" decoding="async">
+              </figure>
+              <figure class="noir-screenshot-card" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <img src="../assets/noir-mobile-workspace.webp" alt="Noir mobile screen showing Gmail, Calendar, Sheets, Tasks, and Drive as connected workspace services." loading="lazy" decoding="async">
+              </figure>
+              <figure class="noir-screenshot-card" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <img src="../assets/noir-mobile-approval.webp" alt="Noir mobile workflow showing a grounded Gmail source, proposed calendar and email action, and approve or reject controls." loading="lazy" decoding="async">
+              </figure>
+              <figure class="noir-screenshot-card" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <img src="../assets/noir-mobile-session-launcher.png" alt="Noir mobile session launcher with a connected Q4 hiring sync, Gmail and Calendar context, and saved chat history." loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
         </div>
       </div>
     </section>
