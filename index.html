@@ -78,6 +78,8 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero">
+      <img class="hero-dither-source" src="./assets/Office wide 1.jpg" alt="" aria-hidden="true" fetchpriority="high">
+      <canvas class="hero-dither-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-content">
           <!-- <span class="hero-kicker"><span class="pulse-dot"></span> D25 GLOBAL · SOFTWARE &amp; AI</span> -->
@@ -90,7 +92,7 @@
           </p>
 
           <div class="hero-actions">
-            <button class="btn btn-primary" id="heroCtaBtn">Start a conversation <span aria-hidden="true">↗</span></button>
+            <button class="btn btn-primary" id="heroCtaBtn">Start a conversation</button>
             <a href="#capabilities" class="btn btn-outline">Explore what we build <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -155,7 +157,7 @@
           <h2>We turn ambitious ideas into software people can rely on.</h2>
           <p>D25 Global is a digital engineering company building custom software, AI systems, and automation tools for modern workflows. We partner with teams to understand the real challenge, shape a practical solution, and engineer it to work in the real world.</p>
           <p>From data foundations and intelligent applications to our own desktop product, D25Desk, we bring product thinking and hands-on engineering together. Our teams work from Munich and Hyderabad with clients and colleagues around the world.</p>
-          <a class="company-intro-link" href="#capabilities">Explore our capabilities <span aria-hidden="true">↗</span></a>
+          <a class="company-intro-link" href="#capabilities">Explore our capabilities</a>
         </div>
         <figure class="company-intro-art">
           <img class="company-banner" src="./assets/d25-brand-banner.png" alt="D25 builds custom software and automation tools for modern workflows" loading="lazy" decoding="async">
@@ -228,7 +230,7 @@
               <span class="product-card-category">DESKTOP · WINDOWS 10 &amp; 11</span>
               <h3>D25Desk</h3>
               <p>A customizable dock and optional menu bar that make your Windows workspace feel like yours.</p>
-              <a class="product-card-link" href="d25desk.html">Explore D25Desk <span aria-hidden="true">↗</span></a>
+              <a class="product-card-link" href="d25desk.html">Explore D25Desk</a>
             </div>
           </article>
           <article class="product-card">
@@ -241,7 +243,7 @@
               <span class="product-card-category">CHATBOT</span>
               <h3>NOIR Chatbot</h3>
               <p>An AI-powered assistant for Gmail, Calendar, Sheets, and Tasks—with approval-based workflows.</p>
-              <a class="product-card-link" href="noir-chatbot.html">Explore NOIR Chatbot <span aria-hidden="true">↗</span></a>
+              <a class="product-card-link" href="noir-chatbot.html">Explore NOIR Chatbot</a>
             </div>
           </article>
         </div>
@@ -260,25 +262,38 @@
           <div class="stack-lines" aria-hidden="true"></div>
           <div class="stack-orbit stack-orbit--outer" aria-hidden="true"></div>
           <div class="stack-orbit stack-orbit--inner" aria-hidden="true"></div>
-          <svg class="stack-connections" viewBox="0 0 1000 490" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="500" y1="260" x2="180" y2="122" />
-            <line x1="500" y1="260" x2="350" y2="227" />
-            <line x1="500" y1="260" x2="420" y2="79" />
-            <line x1="500" y1="260" x2="650" y2="187" />
-            <line x1="500" y1="260" x2="830" y2="108" />
-            <line x1="500" y1="260" x2="745" y2="381" />
-            <line x1="500" y1="260" x2="275" y2="402" />
-            <line x1="500" y1="260" x2="118" y2="304" />
-            <line x1="500" y1="260" x2="80" y2="196" />
-            <line x1="500" y1="260" x2="160" y2="423" />
-            <line x1="500" y1="260" x2="460" y2="413" />
-            <line x1="500" y1="260" x2="895" y2="225" />
-            <line x1="500" y1="260" x2="880" y2="323" />
-            <line x1="500" y1="260" x2="615" y2="423" />
-            <line x1="500" y1="260" x2="520" y2="34" />
-            <line x1="500" y1="260" x2="750" y2="58" />
+          <svg class="stack-connections" viewBox="0 0 1000 580" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="500" y1="290" x2="500" y2="35" />
+            <line x1="500" y1="290" x2="661" y2="54" />
+            <line x1="500" y1="290" x2="797" y2="110" />
+            <line x1="500" y1="290" x2="888" y2="192" />
+            <line x1="500" y1="290" x2="920" y2="290" />
+            <line x1="500" y1="290" x2="888" y2="388" />
+            <line x1="500" y1="290" x2="797" y2="470" />
+            <line x1="500" y1="290" x2="661" y2="526" />
+            <line x1="500" y1="290" x2="500" y2="545" />
+            <line x1="500" y1="290" x2="339" y2="526" />
+            <line x1="500" y1="290" x2="203" y2="470" />
+            <line x1="500" y1="290" x2="112" y2="388" />
+            <line x1="500" y1="290" x2="80" y2="290" />
+            <line x1="500" y1="290" x2="112" y2="192" />
+            <line x1="500" y1="290" x2="203" y2="110" />
+            <line x1="500" y1="290" x2="339" y2="54" />
+            <line x1="500" y1="290" x2="830" y2="290" />
+            <line x1="500" y1="290" x2="792" y2="382" />
+            <line x1="500" y1="290" x2="687" y2="452" />
+            <line x1="500" y1="290" x2="540" y2="486" />
+            <line x1="500" y1="290" x2="383" y2="474" />
+            <line x1="500" y1="290" x2="253" y2="421" />
+            <line x1="500" y1="290" x2="180" y2="337" />
+            <line x1="500" y1="290" x2="180" y2="243" />
+            <line x1="500" y1="290" x2="253" y2="159" />
+            <line x1="500" y1="290" x2="383" y2="106" />
+            <line x1="500" y1="290" x2="540" y2="94" />
+            <line x1="500" y1="290" x2="687" y2="128" />
+            <line x1="500" y1="290" x2="792" y2="198" />
           </svg>
-          <div class="stack-center"><span class="stack-logo">D25</span><span>YOUR PRODUCT</span></div>
+          <div class="stack-center"><span class="stack-logo">D25</span><span>PRODUCTS</span></div>
           <span class="stack-node stack-node-1"><img class="stack-node-logo" src="https://cdn.simpleicons.org/react" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>React</span></span>
           <span class="stack-node stack-node-2"><img class="stack-node-logo" src="https://cdn.simpleicons.org/python" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Python</span></span>
           <span class="stack-node stack-node-3"><img class="stack-node-logo" src="https://cdn.simpleicons.org/pytorch" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>PyTorch</span></span>
@@ -295,6 +310,19 @@
           <span class="stack-node stack-node-14"><img class="stack-node-logo" src="https://cdn.simpleicons.org/googleplay" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Apps</span></span>
           <span class="stack-node stack-node-15"><img class="stack-node-logo" src="https://cdn.simpleicons.org/kotlin" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Kotlin</span></span>
           <span class="stack-node stack-node-16"><img class="stack-node-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Java</span></span>
+          <span class="stack-node stack-node-17"><img class="stack-node-logo" src="https://cdn.simpleicons.org/rust" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Rust</span></span>
+          <span class="stack-node stack-node-18"><img class="stack-node-logo" src="https://cdn.simpleicons.org/expo" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Expo</span></span>
+          <span class="stack-node stack-node-19"><img class="stack-node-logo" src="https://cdn.simpleicons.org/dotnet" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>C# / .NET</span></span>
+          <span class="stack-node stack-node-20"><img class="stack-node-logo" src="https://cdn.simpleicons.org/typescript" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>TypeScript</span></span>
+          <span class="stack-node stack-node-21"><img class="stack-node-logo" src="https://cdn.simpleicons.org/kubernetes" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Kubernetes</span></span>
+          <span class="stack-node stack-node-22"><img class="stack-node-logo" src="https://cdn.simpleicons.org/terraform" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Terraform</span></span>
+          <span class="stack-node stack-node-23"><img class="stack-node-logo" src="https://cdn.simpleicons.org/githubactions" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>GitHub Actions</span></span>
+          <span class="stack-node stack-node-24"><span class="stack-node-logo stack-node-mark" aria-hidden="true">MS</span><span>Copilot Studio</span></span>
+          <span class="stack-node stack-node-25"><span class="stack-node-logo stack-node-mark" aria-hidden="true">PA</span><span>Power Automate</span></span>
+          <span class="stack-node stack-node-26"><span class="stack-node-logo stack-node-mark" aria-hidden="true">AP</span><span>Power Apps</span></span>
+          <span class="stack-node stack-node-27"><img class="stack-node-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Azure AI Foundry</span></span>
+          <span class="stack-node stack-node-28"><img class="stack-node-logo" src="https://cdn.simpleicons.org/nvidia" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>AI Infrastructure</span></span>
+          <span class="stack-node stack-node-29"><span class="stack-node-logo stack-node-mark" aria-hidden="true">OA</span><span>OpenAI API</span></span>
           <!-- <span class="stack-caption">A considered fit for your existing tools—not another silo.</span> -->
         </div>
       </div>
@@ -358,15 +386,15 @@
           </div>
           <div class="offices-layout">
             <div class="world-map-card">
-              <img class="world-map" src="./assets/world-map.svg" alt="World map showing D25 Global locations in the USA, France, Germany, and India">
-              <span class="map-caption"><span class="map-live-dot"></span> One team, connected across time zones</span>
+              <img class="world-map" src="./assets/world-map.svg" alt="Pixel world map marking D25's Seattle office in the United States, headquarters in Munich, Germany, and office in Hyderabad, India, with remote work worldwide">
+              <span class="map-caption"><span class="map-live-dot"></span> Munich · Hyderabad · Seattle · Remote worldwide</span>
             </div>
             <div class="office-cards">
               <article class="office-card office-card-primary">
                 <span class="office-country">GERMANY <span>HEADQUARTERS</span></span>
                 <h4>Munich</h4>
-                <address>Arcisstraße 21<br>80333 Munich, Bavaria (Bayern)<br>Germany</address>
-                <span class="primary-location-label">Primary location</span>
+                <address>Arcisstraße 39<br>80333 Munich<br>Germany</address>
+                <!-- <span class="primary-location-label">Primary location</span> -->
               </article>
               <article class="office-card">
                 <span class="office-country">INDIA <span>OFFICE</span></span>
@@ -374,9 +402,10 @@
                 <p>HITEC City, Hyderabad<br>Engineering and delivery team</p>
               </article>
               <article class="office-card office-card-regions">
-                <span class="office-country">GLOBAL PRESENCE</span>
-                <h4>USA &amp; France</h4>
-                <p>Regional offices, with remote collaboration worldwide.</p>
+                <span class="office-country">UNITED STATES <span>OFFICE</span></span>
+                <h4>Seattle</h4>
+                <address>453 Third Avenue West<br>Seattle, WA 98119<br>United States</address>
+                <!-- <span class="primary-location-label">Remote colleagues worldwide</span> -->
               </article>
             </div>
           </div>
@@ -489,7 +518,7 @@
           <h2>Have a challenge in mind?</h2>
           <p>Tell us what you’re trying to build. We’ll bring the right people and a thoughtful plan to the conversation.</p>
           <div class="cta-actions">
-            <button class="btn btn-primary btn-lg" id="ctaModalBtn">Talk to the D25 team <span aria-hidden="true">↗</span></button>
+            <button class="btn btn-primary btn-lg" id="ctaModalBtn">Talk to the D25 team</button>
             <a href="mailto:contact@d25.live" class="btn btn-outline-white">contact@d25.live</a>
           </div>
         </div>
@@ -561,7 +590,7 @@
 
       <div class="footer-col">
         <h4>Headquarters</h4>
-        <address>Arcisstraße 21<br>80333 Munich<br>Bavaria (Bayern)<br>Germany</address>
+        <address>Arcisstraße 39<br>80333 Munich<br>Germany</address>
         <p class="small-text">Primary location · Additional office in HITEC City, Hyderabad · Remote worldwide</p>
       </div>
     </div>
@@ -575,36 +604,57 @@
   </footer>
 
   <!-- CONSULTATION MODAL -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription" aria-hidden="true" tabindex="-1">
     <div class="modal-content">
       <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
-      <h3 id="modalTitle">Schedule Technical Discovery</h3>
-      <p class="modal-sub">Submit your project parameters and raw data requirements. Our engineering lead will respond within 12 hours.</p>
+      <aside class="contact-modal-aside">
+        <span class="eyebrow">D25 GLOBAL · LET'S BUILD</span>
+        <h2 id="modalTitle">Tell us what you’re working on.</h2>
+        <p id="modalDescription">A little context helps us bring the right people into the first conversation.</p>
+        <div class="contact-response-card">
+          <span><strong>Direct to our team</strong><small>Opens a ready-to-send email in your mail app.</small></span>
+        </div>
+        <a class="contact-modal-email" href="mailto:contact@d25.live">contact@d25.live</a>
+      </aside>
 
-      <form id="consultForm" onsubmit="event.preventDefault(); alert('Thank you! Your discovery request has been submitted to the D25 Global team.'); document.getElementById('modalBackdrop').classList.remove('active');">
-        <div class="form-group">
-          <label for="fieldName">Full Name</label>
-          <input type="text" id="fieldName" required placeholder="e.g. Dr. Alexander Wright" />
-        </div>
-        <div class="form-group">
-          <label for="fieldEmail">Work Email</label>
-          <input type="email" id="fieldEmail" required placeholder="name@company.com" />
-        </div>
-        <div class="form-group">
-          <label for="fieldScope">Primary Focus Area</label>
-          <select id="fieldScope" required>
-            <option value="data-cleaning">Data Cleaning &amp; Pipeline Architecture</option>
-            <option value="ai-llm">AI Fine-Tuning &amp; Model Quantization</option>
-            <option value="full-stack">Full-Stack Web &amp; Microservices</option>
-            <option value="automation">Process &amp; Workflow Automation</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="fieldNotes">Project Overview &amp; Data Specs</label>
-          <textarea id="fieldNotes" rows="4" placeholder="Briefly describe raw data volumes, target SLAs, or technical requirements..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Submit Discovery Request</button>
-      </form>
+      <div class="contact-form-panel">
+        <span class="contact-form-kicker">PROJECT INQUIRY</span>
+        <p class="contact-form-intro">Share a few details and we’ll take it from there.</p>
+        <form id="consultForm">
+          <div class="contact-form-grid">
+            <div class="form-group">
+              <label for="fieldName">Your name</label>
+              <input type="text" id="fieldName" name="name" autocomplete="name" required placeholder="Jane Smith">
+            </div>
+            <div class="form-group">
+              <label for="fieldEmail">Work email</label>
+              <input type="email" id="fieldEmail" name="email" autocomplete="email" required placeholder="jane@company.com">
+            </div>
+            <div class="form-group contact-form-full">
+              <label for="fieldScope">What would you like to discuss?</label>
+              <select id="fieldScope" name="topic" required>
+                <option value="" selected disabled>Select a topic</option>
+                <option>AI &amp; data systems</option>
+                <option>Web application or platform</option>
+                <option>Workflow automation</option>
+                <option>D25Desk or NOIR</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="form-group contact-form-full">
+              <label for="fieldNotes">A little about your project</label>
+              <textarea id="fieldNotes" name="message" rows="4" maxlength="1000" required placeholder="What are you looking to build or improve?"></textarea>
+              <div class="contact-message-meta">
+                <span>Keep sensitive information out of this message.</span>
+                <span><span id="messageCount">0</span>/1000</span>
+              </div>
+            </div>
+          </div>
+          <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-block">Continue to email</button>
+          <p class="contact-form-privacy">Your message stays in your email app until you choose to send it.</p>
+        </form>
+      </div>
     </div>
   </div>
 
