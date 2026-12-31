@@ -93,6 +93,11 @@
             <button class="btn btn-primary" id="heroCtaBtn">Start a conversation <span aria-hidden="true">↗</span></button>
             <a href="#capabilities" class="btn btn-outline">Explore what we build <span aria-hidden="true">↓</span></a>
           </div>
+          <div class="hero-proof" aria-label="D25 delivery highlights">
+            <div><strong>AI</strong><span>Production-ready systems</span></div>
+            <div><strong>Data</strong><span>Reliable, measurable pipelines</span></div>
+            <div><strong>Product</strong><span>Designed for real workflows</span></div>
+          </div>
         </div>
 
         <div class="hero-visual" aria-label="D25 integrations connecting calendar, email, apps, cloud, messaging, and data">
@@ -146,6 +151,13 @@
         </div>
       </div>
     </section>
+
+    <div class="capability-marquee" aria-label="D25 engineering capabilities">
+      <div class="capability-marquee-track">
+        <span>AI Systems</span><i></i><span>Data Engineering</span><i></i><span>Cloud Architecture</span><i></i><span>Web Products</span><i></i><span>Workflow Automation</span><i></i>
+        <span aria-hidden="true">AI Systems</span><i aria-hidden="true"></i><span aria-hidden="true">Data Engineering</span><i aria-hidden="true"></i><span aria-hidden="true">Cloud Architecture</span><i aria-hidden="true"></i><span aria-hidden="true">Web Products</span><i aria-hidden="true"></i><span aria-hidden="true">Workflow Automation</span><i aria-hidden="true"></i>
+      </div>
+    </div>
 
     <!-- COMPANY INTRODUCTION -->
     <section class="section company-intro" id="about">
@@ -232,11 +244,7 @@
             </div>
           </article>
           <article class="product-card">
-            <div class="product-card-noir" aria-hidden="true">
-              <span class="noir-chat-mark">N</span>
-              <span class="noir-wordmark">NOIR</span>
-              <span class="noir-caption">CHATBOT</span>
-            </div>
+            <img class="product-card-image" src="./assets/noir-home.png" alt="NOIR Chatbot workspace interface" loading="lazy" decoding="async">
             <div class="product-card-body">
               <span class="product-card-category">CHATBOT</span>
               <h3>NOIR Chatbot</h3>
@@ -245,6 +253,21 @@
             </div>
           </article>
         </div>
+        <a class="github-repo-card" href="https://github.com/D25Global" target="_blank" rel="noopener noreferrer" aria-label="Explore D25 Global on GitHub">
+          <div class="github-repo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.5 10 5h4l3-1.5 1.3 5.1a7.5 7.5 0 1 1-12.6 0L7 3.5Z"/><path d="M9 17.5v-2.2c-1.5.2-2.1-.4-2.5-1.4-.2-.5-.6-.9-1.1-1.1M15 17.5v-2.2c1.2-.2 1.9-.9 2.1-2"/></svg>
+          </div>
+          <div class="github-repo-copy">
+            <span>D25GLOBAL / OPEN SOURCE</span>
+            <strong>Explore repositories and releases</strong>
+            <p>Browse product code, release notes, and engineering work published by D25 Global.</p>
+          </div>
+          <div class="github-repo-stats" aria-label="D25 GitHub overview">
+            <span><strong>Public</strong><small>Repositories</small></span>
+            <span><strong>Releases</strong><small>Downloads</small></span>
+          </div>
+          <span class="github-repo-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
@@ -278,7 +301,7 @@
             <line x1="500" y1="260" x2="520" y2="34" />
             <line x1="500" y1="260" x2="750" y2="58" />
           </svg>
-          <div class="stack-center"><span class="stack-logo">D25</span><span>YOUR PRODUCT</span></div>
+          <div class="stack-center"><span class="stack-logo">D25</span><span>PRODUCT</span></div>
           <span class="stack-node stack-node-1"><img class="stack-node-logo" src="https://cdn.simpleicons.org/react" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>React</span></span>
           <span class="stack-node stack-node-2"><img class="stack-node-logo" src="https://cdn.simpleicons.org/python" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Python</span></span>
           <span class="stack-node stack-node-3"><img class="stack-node-logo" src="https://cdn.simpleicons.org/pytorch" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>PyTorch</span></span>
@@ -341,6 +364,28 @@
               <span class="meta-status passed">[ STATUS: PASSED ]</span>
             </div>
           </div>
+          <div class="analytics-table-wrap" aria-labelledby="analytics-table-title">
+            <div class="analytics-table-header">
+              <div>
+                <span class="analytics-table-kicker">LIVE ENGINEERING VIEW</span>
+                <h3 id="analytics-table-title">System quality overview</h3>
+              </div>
+              <span class="analytics-live"><i></i> All systems nominal</span>
+            </div>
+            <div class="analytics-table-scroll">
+              <table class="analytics-table">
+                <thead>
+                  <tr><th>Metric</th><th>Target</th><th>Current</th><th>Status</th><th>Trend</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="analytics-name">Data integrity</span><small>Sanitization pipeline</small></td><td>&gt; 99.0%</td><td>99.4%</td><td><span class="analytics-status">Verified</span></td><td><span class="analytics-spark" data-values="92,94,93,96,97,99">▁▂▂▄▅█</span></td></tr>
+                  <tr><td><span class="analytics-name">Inference latency</span><small>Quantized model</small></td><td>&lt; 120ms</td><td>118ms</td><td><span class="analytics-status">Passed</span></td><td><span class="analytics-spark" data-values="118,112,115,108,110,118">█▅▄▂▃▄</span></td></tr>
+                  <tr><td><span class="analytics-name">Web performance</span><small>Core interface</small></td><td>&gt; 95</td><td>97</td><td><span class="analytics-status">Excellent</span></td><td><span class="analytics-spark" data-values="91,93,94,95,96,97">▁▂▃▄▅█</span></td></tr>
+                  <tr><td><span class="analytics-name">Test coverage</span><small>Unit and E2E</small></td><td>&gt; 90%</td><td>92%</td><td><span class="analytics-status">Covered</span></td><td><span class="analytics-spark" data-values="84,86,88,89,91,92">▁▂▃▄▅█</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -359,6 +404,11 @@
           <div class="offices-layout">
             <div class="world-map-card">
               <img class="world-map" src="./assets/world-map.svg" alt="World map showing D25 Global locations in the USA, France, Germany, and India">
+              <canvas class="pixel-world-map" aria-label="Pixel world map showing D25 Global regions" role="img"></canvas>
+              <div class="pixel-map-pulse pixel-map-munich" title="Munich, Germany"></div>
+              <div class="pixel-map-pulse pixel-map-hyderabad" title="Hyderabad, India"></div>
+              <div class="pixel-map-pulse pixel-map-usa" title="United States"></div>
+              <div class="pixel-map-pulse pixel-map-france" title="France"></div>
               <span class="map-caption"><span class="map-live-dot"></span> One team, connected across time zones</span>
             </div>
             <div class="office-cards">
