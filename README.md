@@ -12,7 +12,7 @@ This repository contains the D25 Global website and a small Node.js server for i
 
 ## Application email flow
 
-1. A visitor selects **Apply for this role** on `career.html`. The selected role is passed to `apply.html` and preselected in the form.
+1. A visitor selects **Apply for this role** on `career/`. The selected role is passed to `apply.html` and preselected in the form.
 2. The applicant provides their name, email, location/time zone, role, experience, availability, and resume. Phone, LinkedIn, portfolio, cover note, and future-opening opt-in are optional. The accuracy confirmation is required.
 3. The server validates the fields and resume. It accepts PDF and DOCX resumes up to 5 MB.
 4. The full application and resume attachment are emailed to `career@d25.live`.
@@ -53,8 +53,12 @@ Use Node.js 18 or newer; Node.js 20 or 22 is recommended.
 | File or directory | Purpose |
 | --- | --- |
 | `index.html` | Main company landing page and Discovery form |
-| `blog.html` | Blog page |
-| `career.html` | Current roles and Apply links |
+| `blog/` | Blog page |
+| `career/` | Current roles and Apply links |
+| `d25desk/` | D25Desk product page |
+| `noir-chatbot/` | NOIR Chatbot product page |
+| `privacy/` | Privacy policy |
+| `code-signing-policy/` | Security and code-signing policy |
 | `apply.html` | Job application form and submission confirmation |
 | `styles.css` | Shared site and application styling |
 | `script.js` | Navigation, form submissions, and page interactions |

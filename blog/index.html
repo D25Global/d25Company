@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | D25 Global</title>
+  <meta name="description" content="Developer demos and engineering walkthroughs from the technologies D25 Global works with.">
+  <link rel="canonical" href="/blog/">
+  <link rel="icon" type="image/png" href="../assets/D25 Square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="D25 Global Home">
+        <svg width="40" height="40" viewBox="0 0 100 100" class="brand-logo-svg" aria-hidden="true">
+          <rect width="100" height="100" rx="16" fill="#FAF8F5"/>
+          <path d="M 18 32 H 36 C 48 32 54 38 54 50 C 54 62 48 68 36 68 H 18 Z M 28 42 V 58 H 36 C 42 58 44 55 44 50 C 44 45 42 42 36 42 H 28 Z" fill="#6E6862"/>
+          <path d="M 64 32 L 82 32 C 86 32, 88 34, 88 38 L 88 44 C 88 48, 84 50, 78 50 L 68 50 C 66 50, 64 52, 64 54 L 64 68 L 88 68" fill="none" stroke="#6E6862" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="34" y1="26" x2="66" y2="74" stroke="#B81D34" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">D25</span>
+          <span class="brand-sub">GLOBAL</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="/#capabilities">What we build</a>
+        <a href="/#connectors">Our toolkit</a>
+        <a href="/#case-studies">Selected work</a>
+        <a href="/#locations">Offices</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../career/">Careers</a>
+        <a href="/#contact" class="btn btn-primary btn-sm">Get in touch</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <span class="eyebrow">D25 ENGINEERING JOURNAL</span>
+        <h1>Ideas are better when you can see them work.</h1>
+        <p>Explore short video walkthroughs of the tools and systems behind modern software—from interfaces to infrastructure.</p>
+      </div>
+    </section>
+
+    <section class="page-content" aria-labelledby="video-demos-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">WATCH &amp; EXPLORE</span>
+          <h2 id="video-demos-heading">Developer demos and walkthroughs.</h2>
+          <p class="section-lead">Explore community-created engineering demos. Select a thumbnail to play it here; the YouTube player loads only when you choose a video.</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame video-preview" data-video-id="Tn6-PIqc4UM" data-video-title="React in 100 Seconds">
+              <img src="https://i.ytimg.com/vi/Tn6-PIqc4UM/hqdefault.jpg" alt="React in 100 Seconds video thumbnail" loading="lazy">
+              <button class="video-play-button" type="button" aria-label="Play React in 100 Seconds on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 18 12l-9 5.5z"/></svg></button>
+            </div>
+            <div class="video-card-body">
+              <span class="eyebrow">FRONTEND ENGINEERING</span>
+              <h3>React in 100 Seconds</h3>
+              <p>A concise introduction to component-driven interfaces and the React mental model.</p>
+              <span class="video-source">Video by Fireship</span>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame video-preview" data-video-id="ENrzD9HAZK4" data-video-title="Node.js: Beginner’s Guide">
+              <img src="https://i.ytimg.com/vi/ENrzD9HAZK4/hqdefault.jpg" alt="Node.js beginner guide video thumbnail" loading="lazy">
+              <button class="video-play-button" type="button" aria-label="Play the Node.js beginner guide on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 18 12l-9 5.5z"/></svg></button>
+            </div>
+            <div class="video-card-body">
+              <span class="eyebrow">BACKEND ENGINEERING</span>
+              <h3>Node.js: Beginner’s Guide</h3>
+              <p>Get a quick tour of the JavaScript runtime and the building blocks of server-side applications.</p>
+              <span class="video-source">Video by Fireship</span>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame video-preview" data-video-id="Gjnup-PuquQ" data-video-title="Docker in 100 Seconds">
+              <img src="https://i.ytimg.com/vi/Gjnup-PuquQ/hqdefault.jpg" alt="Docker in 100 Seconds video thumbnail" loading="lazy">
+              <button class="video-play-button" type="button" aria-label="Play Docker in 100 Seconds on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 18 12l-9 5.5z"/></svg></button>
+            </div>
+            <div class="video-card-body">
+              <span class="eyebrow">CLOUD &amp; DEVOPS</span>
+              <h3>Docker in 100 Seconds</h3>
+              <p>A fast overview of containers and how they help software run consistently across environments.</p>
+              <span class="video-source">Video by Fireship</span>
+            </div>
+          </article>
+        </div>
+
+        <dialog class="video-player-dialog" id="videoPlayerDialog" aria-labelledby="videoPlayerTitle">
+          <div class="video-player-dialog-content">
+            <div class="video-player-dialog-header">
+              <div>
+                <span class="eyebrow">NOW PLAYING</span>
+                <h2 id="videoPlayerTitle">Video</h2>
+              </div>
+              <button class="video-player-close" id="closeVideoPlayer" type="button" autofocus>Stop video</button>
+            </div>
+            <div class="video-player-frame" id="videoPlayerFrame"></div>
+          </div>
+        </dialog>
+
+        <aside class="resource-links-panel" aria-labelledby="resource-links-heading">
+          <div class="resource-panel-heading">
+            <div>
+              <span class="eyebrow">KEEP EXPLORING</span>
+              <h2 id="resource-links-heading">Official documentation</h2>
+              <p>Explore the frameworks, platforms, and AI tools behind modern software.</p>
+            </div>
+            <span class="resource-count" aria-label="18 resources">18</span>
+          </div>
+
+          <ul class="resource-links-list">
+            <li>
+              <a class="resource-link" href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">Re</span>
+                <span class="resource-copy"><strong>React</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Guides for building user interfaces</span></span>
+                <span class="resource-domain">react.dev</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://nodejs.org/en/learn/getting-started/introduction-to-nodejs" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">JS</span>
+                <span class="resource-copy"><strong>Node.js</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Learn the JavaScript runtime</span></span>
+                <span class="resource-domain">nodejs.org</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://docs.docker.com/get-started/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">DK</span>
+                <span class="resource-copy"><strong>Docker</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Get started with containers</span></span>
+                <span class="resource-domain">docs.docker.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://docs.github.com/en/get-started" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">GH</span>
+                <span class="resource-copy"><strong>GitHub</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Explore code and collaboration guides</span></span>
+                <span class="resource-domain">docs.github.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">Rs</span>
+                <span class="resource-copy"><strong>Rust</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">The Rust programming language book</span></span>
+                <span class="resource-domain">doc.rust-lang.org</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://docs.expo.dev/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">EX</span>
+                <span class="resource-copy"><strong>Expo</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Build and ship React Native apps</span></span>
+                <span class="resource-domain">docs.expo.dev</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://learn.microsoft.com/dotnet/csharp/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">C#</span>
+                <span class="resource-copy"><strong>C# / .NET</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Learn C# and build with .NET</span></span>
+                <span class="resource-domain">learn.microsoft.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">Py</span>
+                <span class="resource-copy"><strong>Python</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Tutorials, language reference, and library docs</span></span>
+                <span class="resource-domain">docs.python.org</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">TS</span>
+                <span class="resource-copy"><strong>TypeScript</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Typed JavaScript for scalable apps</span></span>
+                <span class="resource-domain">typescriptlang.org</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">K8s</span>
+                <span class="resource-copy"><strong>Kubernetes</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Deploy and manage containerized apps</span></span>
+                <span class="resource-domain">kubernetes.io</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">TF</span>
+                <span class="resource-copy"><strong>Terraform</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Provision infrastructure as code</span></span>
+                <span class="resource-domain">developer.hashicorp.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://docs.github.com/actions" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">CI</span>
+                <span class="resource-copy"><strong>GitHub Actions</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Automate builds, tests, and deployments</span></span>
+                <span class="resource-domain">docs.github.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://learn.microsoft.com/microsoft-copilot-studio/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">CS</span>
+                <span class="resource-copy"><strong>Copilot Studio</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Create and manage AI agents</span></span>
+                <span class="resource-domain">learn.microsoft.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://learn.microsoft.com/power-automate/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">PA</span>
+                <span class="resource-copy"><strong>Power Automate</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Automate workflows across services</span></span>
+                <span class="resource-domain">learn.microsoft.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://learn.microsoft.com/power-apps/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">App</span>
+                <span class="resource-copy"><strong>Power Apps</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Build custom business applications</span></span>
+                <span class="resource-domain">learn.microsoft.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://learn.microsoft.com/azure/ai-foundry/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">AI</span>
+                <span class="resource-copy"><strong>AI development</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Build and deploy AI apps with Azure AI Foundry</span></span>
+                <span class="resource-domain">learn.microsoft.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://learn.microsoft.com/azure/architecture/ai-ml/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">INF</span>
+                <span class="resource-copy"><strong>AI infrastructure</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Architecture guidance for AI and machine learning</span></span>
+                <span class="resource-domain">learn.microsoft.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="resource-link" href="https://platform.openai.com/docs/" target="_blank" rel="noopener noreferrer">
+                <span class="resource-icon" aria-hidden="true">OA</span>
+                <span class="resource-copy"><strong>OpenAI API</strong><span class="resource-separator" aria-hidden="true">/</span><span class="resource-description">Build applications with OpenAI models</span></span>
+                <span class="resource-domain">platform.openai.com</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <div class="footer-brand-lockup">
+          <p class="footer-brand-name">D25 Global</p>
+          <p class="footer-tagline">D25: Architecting the Next Decade</p>
+        </div>
+        <img class="footer-display-logo" src="../assets/D25 Square.png" alt="D25 logo">
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/#capabilities">Capabilities</a></li>
+          <li><a href="/#telemetry">Data Benchmarks</a></li>
+          <li><a href="/#locations">Global offices</a></li>
+          <li><a href="/#case-studies">Deliveries</a></li>
+          <li><a href="/#faq">FAQs</a></li>
+          <li><a href="./" aria-current="page">Blog</a></li>
+          <li><a href="../career/">Careers</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/code-signing-policy/">Code Signing Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <ul class="contact-links">
+          <li><a href="mailto:contact@d25.live"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><span>contact@d25.live</span></a></li>
+          <li><a href="https://www.d25.live/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z"/></svg><span>www.d25.live</span></a></li>
+          <li><a href="https://github.com/orgs/D25Global" target="_blank" rel="noopener noreferrer"><svg class="contact-icon contact-icon-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 10 5h4l3-1.5 1.3 5.1a7.5 7.5 0 1 1-12.6 0L7 3.5Z"/><path d="M9 17.5v-2.2c-1.5.2-2.1-.4-2.5-1.4-.2-.5-.6-.9-1.1-1.1M15 17.5v-2.2c1.2-.2 1.9-.9 2.1-2"/></svg><span>D25Global</span></a></li>
+          <li><a href="https://www.linkedin.com/company/d25global" target="_blank" rel="noopener noreferrer"><svg class="contact-icon contact-icon-linkedin" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7.2v.1M11 17v-7h3v1c.5-.8 1.2-1.2 2.2-1.2 1.8 0 2.8 1.2 2.8 3.3V17h-3v-3.4c0-.9-.3-1.5-1.2-1.5s-1.3.7-1.3 1.6V17Z"/></svg><span>D25global</span></a></li>
+          <li><a href="https://x.com/D25official" target="_blank" rel="noopener noreferrer"><svg class="contact-icon contact-icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.2L20 21h-4.2L4 3Zm15.4 0h2.3l-7.1 8.5-1.2-1.8L19.4 3ZM2.3 21h2.4l6.1-7.3 1.2 1.8L2.3 21Z"/></svg><span>D25official</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Headquarters</h4>
+        <address>Arcisstraße 39<br>80333 Munich<br>Germany</address>
+        <p class="small-text">Primary location · Additional office in HITEC City, Hyderabad · Remote worldwide</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> D25 Global. All rights reserved.</p>
+      <div class="footer-links"><a href="#top">Back to Top &uarr;</a></div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

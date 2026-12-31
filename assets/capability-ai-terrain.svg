@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <pattern id="points" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#FFF" fill-opacity=".72"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFF" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#FFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFF" stop-opacity=".9"/>
+    </linearGradient>
+    <mask id="terrain-mask">
+      <rect width="640" height="360" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <rect width="640" height="360" fill="url(#points)" mask="url(#terrain-mask)" opacity=".62"/>
+  <g stroke="#FFF" stroke-linecap="round">
+    <path d="M-20 312c57-11 84-60 144-59 46 1 77 30 126 27 52-4 86-45 138-45 56 0 82 30 128 25 45-5 72-40 144-38" stroke-opacity=".44"/>
+    <path d="M-20 322c62-10 91-50 146-50 47 0 77 27 123 24 55-4 86-39 140-39 54 0 82 26 127 21 47-5 75-33 144-32" stroke-opacity=".58"/>
+    <path d="M-20 333c66-8 96-40 149-41 47-1 75 23 120 20 57-4 88-32 142-32 53 0 82 22 126 17 50-5 78-27 143-26" stroke-opacity=".66"/>
+    <path d="M-20 345c68-7 100-31 152-32 46-1 73 18 118 15 58-4 89-25 143-25 51 0 81 18 125 13 52-5 80-21 142-20" stroke-opacity=".72"/>
+    <path d="M-20 357c71-5 104-22 154-23 45-1 72 14 116 11 59-4 90-18 144-18 50 0 80 13 124 9 54-5 82-15 141-14" stroke-opacity=".78"/>
+    <path d="M12 279c42-6 69-22 108-21 39 1 62 18 100 17m40-30c44-11 70-35 110-34 34 1 55 17 89 18m45 8c40-8 65-27 104-25 31 1 54 12 77 12" stroke-opacity=".36"/>
+    <path d="M52 255c31-5 50-17 82-16 31 1 52 13 80 15m257-38c33-9 54-22 84-21 28 1 45 10 69 11" stroke-opacity=".26"/>
+  </g>
+  <g fill="#FFF" fill-opacity=".78">
+    <circle cx="112" cy="298" r="1.2"/><circle cx="184" cy="310" r="1"/>
+    <circle cx="265" cy="286" r="1.1"/><circle cx="356" cy="274" r="1.2"/>
+    <circle cx="431" cy="303" r="1"/><circle cx="524" cy="279" r="1.2"/>
+    <circle cx="587" cy="321" r="1"/>
+  </g>
+</svg>
